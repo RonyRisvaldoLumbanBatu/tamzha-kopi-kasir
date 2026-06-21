@@ -6,6 +6,7 @@ import androidx.room.Insert;
 import androidx.room.Query;
 
 import com.tamzhakopi.kasir.data.local.entity.Transaksi;
+import com.tamzhakopi.kasir.data.local.entity.TransaksiWithCount;
 
 import java.util.List;
 
@@ -24,7 +25,28 @@ public interface TransaksiDao {
     @Query("SELECT * FROM transaksi WHERE id = :id")
     Transaksi getById(long id);
 
+    @Query("SELECT t.id, t.tanggal, t.total, t.bayar, t.kembalian, COALESCE(SUM(it.qty), 0) AS totalItems " +
+           "FROM transaksi t " +
+           "LEFT JOIN item_transaksi it ON t.id = it.transaksiId " +
+           "GROUP BY t.id " +
+           "ORDER BY t.tanggal DESC")
+    LiveData<List<TransaksiWithCount>> getAllWithCount();
+
+    @Query("SELECT t.id, t.tanggal, t.total, t.bayar, t.kembalian, COALESCE(SUM(it.qty), 0) AS totalItems " +
+           "FROM transaksi t " +
+           "LEFT JOIN item_transaksi it ON t.id = it.transaksiId " +
+           "WHERE t.tanggal BETWEEN :dari AND :sampai " +
+           "GROUP BY t.id " +
+           "ORDER BY t.tanggal DESC")
+    LiveData<List<TransaksiWithCount>> getBetweenWithCount(long dari, long sampai);
+
     /** Uang masuk pada periode = Σ Transaksi.total. Lihat PRD §5 poin 7. */
     @Query("SELECT COALESCE(SUM(total), 0) FROM transaksi WHERE tanggal BETWEEN :dari AND :sampai")
     LiveData<Integer> totalMasukBetween(long dari, long sampai);
+
+    @Query("DELETE FROM transaksi")
+    void deleteAll();
+
+    @Query("DELETE FROM item_transaksi")
+    void deleteAllItems();
 }
