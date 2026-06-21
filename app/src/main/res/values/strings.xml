@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tamzha Kopi Kasir</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_penjualan">Penjualan</string>
+    <string name="nav_riwayat">Riwayat</string>
+    <string name="nav_kelola">Kelola</string>
+
+    <!-- Judul layar -->
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_penjualan">Penjualan</string>
+    <string name="title_pembayaran">Pembayaran</string>
+    <string name="title_struk">Struk</string>
+    <string name="title_riwayat">Riwayat</string>
+    <string name="title_kelola">Kelola</string>
+    <string name="title_kelola_menu">Kelola Menu</string>
+    <string name="title_kelola_bahan">Kelola Bahan</string>
+    <string name="title_pengeluaran">Catat Pengeluaran</string>
+    <string name="title_laporan">Laporan Keuangan</string>
+
+    <!-- Umum -->
+    <string name="aksi_bayar">Bayar</string>
+    <string name="aksi_simpan">Simpan</string>
+    <string name="aksi_export">Export ke Excel</string>
+    <string name="aksi_cetak">Cetak Struk</string>
+    <string name="aksi_bagikan">Bagikan</string>
+
+    <!-- Kontak (lihat PRD §3) -->
+    <string name="kontak_wa">0853-5864-3389</string>
+    <string name="kontak_ig">@tamzhakopi</string>
+    <string name="kontak_tiktok">@tamzhakopi_</string>
+</resources>

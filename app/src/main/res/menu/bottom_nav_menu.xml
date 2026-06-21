@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/nav_dashboard" />
+    <item
+        android:id="@+id/penjualanFragment"
+        android:icon="@drawable/ic_penjualan"
+        android:title="@string/nav_penjualan" />
+    <item
+        android:id="@+id/riwayatFragment"
+        android:icon="@drawable/ic_riwayat"
+        android:title="@string/nav_riwayat" />
+    <item
+        android:id="@+id/kelolaFragment"
+        android:icon="@drawable/ic_kelola"
+        android:title="@string/nav_kelola" />
+</menu>

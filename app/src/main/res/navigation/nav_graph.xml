@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <!-- ===== 4 tab utama (BottomNavigationView) ===== -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.tamzhakopi.kasir.ui.dashboard.DashboardFragment"
+        android:label="@string/title_dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_laporan"
+            app:destination="@id/laporanFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/penjualanFragment"
+        android:name="com.tamzhakopi.kasir.ui.penjualan.PenjualanFragment"
+        android:label="@string/title_penjualan"
+        tools:layout="@layout/fragment_penjualan">
+        <action
+            android:id="@+id/action_penjualan_to_pembayaran"
+            app:destination="@id/pembayaranFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/riwayatFragment"
+        android:name="com.tamzhakopi.kasir.ui.riwayat.RiwayatFragment"
+        android:label="@string/title_riwayat"
+        tools:layout="@layout/fragment_riwayat" />
+
+    <fragment
+        android:id="@+id/kelolaFragment"
+        android:name="com.tamzhakopi.kasir.ui.kelola.KelolaFragment"
+        android:label="@string/title_kelola"
+        tools:layout="@layout/fragment_kelola">
+        <action
+            android:id="@+id/action_kelola_to_menu"
+            app:destination="@id/kelolaMenuFragment" />
+        <action
+            android:id="@+id/action_kelola_to_bahan"
+            app:destination="@id/kelolaBahanFragment" />
+        <action
+            android:id="@+id/action_kelola_to_pengeluaran"
+            app:destination="@id/pengeluaranFragment" />
+    </fragment>
+
+    <!-- ===== Alur penjualan ===== -->
+    <fragment
+        android:id="@+id/pembayaranFragment"
+        android:name="com.tamzhakopi.kasir.ui.pembayaran.PembayaranFragment"
+        android:label="@string/title_pembayaran"
+        tools:layout="@layout/fragment_pembayaran">
+        <action
+            android:id="@+id/action_pembayaran_to_struk"
+            app:destination="@id/strukFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/strukFragment"
+        android:name="com.tamzhakopi.kasir.ui.struk.StrukFragment"
+        android:label="@string/title_struk"
+        tools:layout="@layout/fragment_struk" />
+
+    <!-- ===== Kelola (hub) ===== -->
+    <fragment
+        android:id="@+id/kelolaMenuFragment"
+        android:name="com.tamzhakopi.kasir.ui.kelola.menu.KelolaMenuFragment"
+        android:label="@string/title_kelola_menu"
+        tools:layout="@layout/fragment_kelola_menu" />
+
+    <fragment
+        android:id="@+id/kelolaBahanFragment"
+        android:name="com.tamzhakopi.kasir.ui.kelola.bahan.KelolaBahanFragment"
+        android:label="@string/title_kelola_bahan"
+        tools:layout="@layout/fragment_kelola_bahan" />
+
+    <fragment
+        android:id="@+id/pengeluaranFragment"
+        android:name="com.tamzhakopi.kasir.ui.kelola.pengeluaran.PengeluaranFragment"
+        android:label="@string/title_pengeluaran"
+        tools:layout="@layout/fragment_pengeluaran" />
+
+    <!-- ===== Laporan ===== -->
+    <fragment
+        android:id="@+id/laporanFragment"
+        android:name="com.tamzhakopi.kasir.ui.laporan.LaporanFragment"
+        android:label="@string/title_laporan"
+        tools:layout="@layout/fragment_laporan" />
+
+</navigation>

@@ -1,0 +1,99 @@
+# ☕ Tamzha Kopi Kasir
+
+Aplikasi **kasir (POS) Android** untuk warung **Tamzha Kopi** — *offline-first*, berbasis **Java**.
+Mencatat penjualan tunai, mengelola menu & resep, memantau stok bahan, mencatat
+pengeluaran, dan menampilkan ringkasan keuangan yang bisa di-*export* ke Excel.
+
+> 📄 Dokumen lengkap ada di **[docs/PRD-Tamzha-Kopi-Kasir.md](docs/PRD-Tamzha-Kopi-Kasir.md)**
+> 🎨 Desain referensi (Figma, 14 layar): https://www.figma.com/design/fV1GxX6lO0DRrneuVhrRK0
+
+---
+
+## 🧱 Teknologi
+
+| Aspek | Pilihan |
+|---|---|
+| Bahasa | Java |
+| Build | Android Studio + Gradle (AGP 8.5) |
+| minSdk / targetSdk | 24 / 34 |
+| Database | Room (SQLite), offline-first |
+| Arsitektur | MVVM (View → ViewModel → Repository → DAO) + LiveData |
+| UI | XML + Material 3, single-Activity + Navigation Component + BottomNavigationView |
+| Chart | MPAndroidChart |
+| Cetak struk | ESC/POS Bluetooth (DantSu/ESCPOS-ThermalPrinter-Android) |
+| Export | CSV (default) / XLSX (Apache POI) |
+
+## 🎨 Brand
+
+| | Warna |
+|---|---|
+| Aksen utama | `#D81E26` (merah) |
+| Tint aktif | `#FBE7E8` |
+| Sukses / masuk | `#3B6D11` |
+| Bahaya / keluar | `#A32D2D` |
+| Export | `#1E7B43` |
+
+Kontak: WA `0853-5864-3389` · IG `@tamzhakopi` · TikTok `@tamzhakopi_`
+
+---
+
+## 🚀 Cara Mulai (saat Android Studio sudah terpasang)
+
+> Kamu **belum perlu** menginstal Java/Android untuk sekadar membaca repo ini.
+> Saat siap coding:
+
+1. Install **Android Studio** (JDK 17 sudah termasuk di dalamnya).
+2. **Open** folder project ini di Android Studio.
+3. Tunggu **Gradle Sync** selesai — Android Studio otomatis melengkapi *Gradle wrapper*
+   dan mengunduh semua dependency.
+4. Jalankan di emulator / HP (tombol ▶ **Run 'app'**).
+
+Database akan otomatis terisi **data seed menu Tamzha Kopi** saat pertama dijalankan.
+
+---
+
+## 📁 Struktur Project
+
+```
+com.tamzhakopi.kasir
+├── data
+│   ├── local        entity, DAO, AppDatabase, SeedData
+│   └── repository   TamzhaRepository (logika kunci)
+├── ui
+│   ├── splash · onboarding · dashboard · penjualan · pembayaran
+│   ├── struk · riwayat · laporan
+│   └── kelola (menu · bahan · pengeluaran)
+├── viewmodel        (dibuat per fitur saat coding)
+└── util             CurrencyUtil · DateUtil · ExcelExporter · PrinterEscPos
+```
+
+Yang **sudah jadi** di scaffold ini:
+- ✅ Project Gradle + dependency lengkap, tema & warna brand
+- ✅ Navigasi 4 tab (Dashboard / Penjualan / Riwayat / Kelola) + alur antar-layar
+- ✅ Semua entity Room (6) + DAO + `AppDatabase` + seed menu
+- ✅ Repository dengan logika `simpanTransaksi` & `catatPengeluaran` (DB-transaction)
+- ✅ Util format rupiah, tanggal, export CSV, susun struk ESC/POS
+- ✅ 14 layar sebagai *placeholder* yang sudah terhubung — **tinggal isi UI tiap milestone**
+
+---
+
+## 🗺️ Milestone (lihat PRD §9 — tiap item bisa jadi GitHub Issue)
+
+- [x] **M0** — Setup project, dependency, tema, struktur, bottom nav
+- [ ] **M1** — Data layer (entity + DAO + DB + seed) — *kerangka sudah ada, lengkapi resep/query bila perlu*
+- [ ] **M2** — Penjualan → Pembayaran → Struk
+- [ ] **M3** — Kelola menu (+resep, HPP) & Kelola bahan
+- [ ] **M4** — Catat pengeluaran (tambah stok bila beli bahan)
+- [ ] **M5** — Dashboard (agregasi + grafik + menu terlaris)
+- [ ] **M6** — Riwayat transaksi
+- [ ] **M7** — Laporan + Export CSV/XLSX
+- [ ] **M8** — Onboarding + Splash
+- [ ] **M9** — Cetak struk thermal ESC/POS
+- [ ] **M10** — Polish & unit test (total/kembalian/HPP)
+
+---
+
+## 🤝 Kerja Tim
+
+Gunakan **GitHub Issues** (satu Issue per milestone) & **Projects** untuk pembagian tugas.
+Buat branch per fitur (mis. `feat/m2-penjualan`) lalu Pull Request ke `main`.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Tamzha Kopi (lihat PRD §3) -->
+    <color name="tamzha_red">#D81E26</color>          <!-- aksen utama -->
+    <color name="tamzha_red_tint">#FBE7E8</color>      <!-- background chip/toggle aktif -->
+
+    <color name="tamzha_success">#3B6D11</color>       <!-- sukses / uang masuk -->
+    <color name="tamzha_danger">#A32D2D</color>        <!-- bahaya / uang keluar -->
+    <color name="tamzha_export">#1E7B43</color>        <!-- tombol export Excel -->
+
+    <!-- Netral -->
+    <color name="tamzha_text">#1A1A1A</color>          <!-- teks utama -->
+    <color name="tamzha_text_secondary">#6B6B6B</color><!-- teks sekunder -->
+    <color name="tamzha_line">#E2E2E0</color>          <!-- garis / divider -->
+    <color name="tamzha_surface">#F5F3EF</color>       <!-- surface / background -->
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

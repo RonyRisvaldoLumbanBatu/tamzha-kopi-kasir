@@ -1,0 +1,15 @@
+# Normalisasi akhir baris secara default
+* text=auto
+
+# Skrip wrapper Gradle harus tetap LF agar jalan di Linux/macOS/CI
+gradlew text eol=lf
+
+# Skrip Windows tetap CRLF
+gradlew.bat text eol=crlf
+
+# File biner — jangan diutak-atik
+*.jar binary
+*.png binary
+*.jpg binary
+*.keystore binary
+*.jks binary

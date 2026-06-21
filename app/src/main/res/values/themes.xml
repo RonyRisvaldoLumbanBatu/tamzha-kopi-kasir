@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Tema utama aplikasi (Material 3) -->
+    <style name="Theme.TamzhaKopi" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Warna brand -->
+        <item name="colorPrimary">@color/tamzha_red</item>
+        <item name="colorPrimaryContainer">@color/tamzha_red_tint</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/tamzha_red</item>
+        <item name="android:colorBackground">@color/tamzha_surface</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/tamzha_text</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/tamzha_red</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Tema splash sederhana -->
+    <style name="Theme.TamzhaKopi.Splash" parent="Theme.TamzhaKopi">
+        <item name="android:statusBarColor">@color/tamzha_red</item>
+    </style>
+
+</resources>
