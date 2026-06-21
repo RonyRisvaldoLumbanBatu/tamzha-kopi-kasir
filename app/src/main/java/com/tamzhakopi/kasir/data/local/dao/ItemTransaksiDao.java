@@ -27,6 +27,12 @@ public interface ItemTransaksiDao {
             "GROUP BY it.namaMenu ORDER BY totalQty DESC LIMIT :limit")
     List<MenuTerlaris> getMenuTerlaris(long dari, long sampai, int limit);
 
+    @Query("SELECT it.namaMenu AS namaMenu, SUM(it.qty) AS totalQty " +
+            "FROM item_transaksi it JOIN transaksi t ON t.id = it.transaksiId " +
+            "WHERE t.tanggal BETWEEN :dari AND :sampai " +
+            "GROUP BY it.namaMenu ORDER BY totalQty DESC LIMIT :limit")
+    androidx.lifecycle.LiveData<List<MenuTerlaris>> getMenuTerlarisLiveData(long dari, long sampai, int limit);
+
     /** Proyeksi hasil query menu terlaris. */
     class MenuTerlaris {
         public String namaMenu;

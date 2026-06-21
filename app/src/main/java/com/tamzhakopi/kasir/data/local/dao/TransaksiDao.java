@@ -27,4 +27,15 @@ public interface TransaksiDao {
     /** Uang masuk pada periode = Σ Transaksi.total. Lihat PRD §5 poin 7. */
     @Query("SELECT COALESCE(SUM(total), 0) FROM transaksi WHERE tanggal BETWEEN :dari AND :sampai")
     LiveData<Integer> totalMasukBetween(long dari, long sampai);
+
+    /** Penjualan harian untuk grafik. */
+    @Query("SELECT STRFTIME('%Y-%m-%d', datetime(tanggal/1000, 'unixepoch')) AS tanggalStr, SUM(total) AS total " +
+            "FROM transaksi WHERE tanggal BETWEEN :dari AND :sampai " +
+            "GROUP BY tanggalStr ORDER BY tanggalStr ASC")
+    LiveData<List<PenjualanHarian>> getPenjualanHarian(long dari, long sampai);
+
+    class PenjualanHarian {
+        public String tanggalStr;
+        public int total;
+    }
 }
