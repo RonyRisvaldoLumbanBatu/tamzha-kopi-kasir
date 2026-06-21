@@ -37,4 +37,9 @@ public interface MenuDao {
 
     @Query("SELECT COUNT(*) FROM menu")
     int count();
+
+    @Query("SELECT * FROM menu ORDER BY id DESC") // Sementara diurutkan berdasarkan ID atau kolom penjualan Anda jika ada
+    LiveData<List<Menu>> getMenuTerlaris();
 }
+
+

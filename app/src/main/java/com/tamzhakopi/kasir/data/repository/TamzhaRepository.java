@@ -102,4 +102,8 @@ public class TamzhaRepository {
     public LiveData<Integer> totalKeluar(long dari, long sampai) {
         return pengeluaranDao.totalKeluarBetween(dari, sampai);
     }
+
+    public LiveData<List<Menu>> getMenuTerlaris() {
+        return menuDao.getMenuTerlaris();
+    }
 }
