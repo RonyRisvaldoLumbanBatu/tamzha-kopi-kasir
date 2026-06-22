@@ -10,7 +10,6 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.tamzhakopi.kasir.data.repository.TamzhaRepository;
 import com.tamzhakopi.kasir.databinding.ActivityMainBinding;
 
 import java.util.Arrays;
