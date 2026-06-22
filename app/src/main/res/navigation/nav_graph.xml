@@ -30,7 +30,11 @@
         android:id="@+id/riwayatFragment"
         android:name="com.tamzhakopi.kasir.ui.riwayat.RiwayatFragment"
         android:label="@string/title_riwayat"
-        tools:layout="@layout/fragment_riwayat" />
+        tools:layout="@layout/fragment_riwayat">
+        <action
+            android:id="@+id/action_riwayat_to_struk"
+            app:destination="@id/strukFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/kelolaFragment"

@@ -24,6 +24,15 @@ public final class DateUtil {
         return TANGGAL_JAM.format(epochMillis);
     }
 
+    /** [awal, akhir] epoch millis untuk hari ini. */
+    public static long[] rentangHariIni() {
+        Calendar c = awalHari();
+        long awal = c.getTimeInMillis();
+        c.add(Calendar.DAY_OF_MONTH, 1);
+        long akhir = c.getTimeInMillis() - 1;
+        return new long[]{awal, akhir};
+    }
+
     /** [awal, akhir] epoch millis untuk minggu berjalan (Senin–Minggu). */
     public static long[] rentangMingguIni() {
         Calendar c = awalHari();

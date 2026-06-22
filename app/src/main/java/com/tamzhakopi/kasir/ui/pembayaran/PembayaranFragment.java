@@ -31,8 +31,8 @@ public class PembayaranFragment extends Fragment {
 
         View btnSelesai = view.findViewById(R.id.btn_selesai);
         if (btnSelesai != null) {
-            btnSelesai.setOnClickListener(v ->
-                    Navigation.findNavController(v).navigate(R.id.action_pembayaran_to_struk));
+            btnSelesai.setOnClickListener(v -> 
+                Navigation.findNavController(v).navigate(R.id.action_pembayaran_to_struk));
         }
     }
 }

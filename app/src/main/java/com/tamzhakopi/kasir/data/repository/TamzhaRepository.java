@@ -16,6 +16,7 @@ import com.tamzhakopi.kasir.data.local.entity.ItemTransaksi;
 import com.tamzhakopi.kasir.data.local.entity.Menu;
 import com.tamzhakopi.kasir.data.local.entity.Pengeluaran;
 import com.tamzhakopi.kasir.data.local.entity.Transaksi;
+import com.tamzhakopi.kasir.data.local.entity.TransaksiWithCount;
 
 import java.util.List;
 
@@ -101,5 +102,20 @@ public class TamzhaRepository {
 
     public LiveData<Integer> totalKeluar(long dari, long sampai) {
         return pengeluaranDao.totalKeluarBetween(dari, sampai);
+    }
+
+    public LiveData<List<TransaksiWithCount>> getRiwayatWithCount() {
+        return transaksiDao.getAllWithCount();
+    }
+
+    public LiveData<List<TransaksiWithCount>> getRiwayatBetweenWithCount(long dari, long sampai) {
+        return transaksiDao.getBetweenWithCount(dari, sampai);
+    }
+
+    public void hapusSemuaRiwayat() {
+        AppDatabase.databaseWriteExecutor.execute(() -> db.runInTransaction(() -> {
+            transaksiDao.deleteAllItems();
+            transaksiDao.deleteAll();
+        }));
     }
 }

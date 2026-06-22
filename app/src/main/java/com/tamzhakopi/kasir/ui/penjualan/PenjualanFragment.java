@@ -31,8 +31,8 @@ public class PenjualanFragment extends Fragment {
 
         View btnBayar = view.findViewById(R.id.btn_bayar);
         if (btnBayar != null) {
-            btnBayar.setOnClickListener(v ->
-                    Navigation.findNavController(v).navigate(R.id.action_penjualan_to_pembayaran));
+            btnBayar.setOnClickListener(v -> 
+                Navigation.findNavController(v).navigate(R.id.action_penjualan_to_pembayaran));
         }
     }
 }
