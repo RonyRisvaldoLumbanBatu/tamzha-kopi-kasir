@@ -31,6 +31,13 @@
     <string name="aksi_cetak">Cetak Struk</string>
     <string name="aksi_bagikan">Bagikan</string>
 
+    <string name="hint_cari_menu">Cari menu&#8230;</string>
+    <string name="cat_semua">Semua</string>
+    <string name="cat_coffee">Coffee</string>
+    <string name="cat_non_coffee">Non Coffee</string>
+    <string name="cat_tea">Tea</string>
+    <string name="format_item_dipesan">%1$d item dipesan</string>
+
     <!-- Kontak (lihat PRD §3) -->
     <string name="kontak_wa">0853-5864-3389</string>
     <string name="kontak_ig">@tamzhakopi</string>
