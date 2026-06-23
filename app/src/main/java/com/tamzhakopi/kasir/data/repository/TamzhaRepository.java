@@ -104,6 +104,14 @@ public class TamzhaRepository {
         return pengeluaranDao.totalKeluarBetween(dari, sampai);
     }
 
+    public LiveData<List<Transaksi>> getTransaksiBetween(long dari, long sampai) {
+        return transaksiDao.getBetween(dari, sampai);
+    }
+
+    public LiveData<List<Pengeluaran>> getPengeluaranBetween(long dari, long sampai) {
+        return pengeluaranDao.getBetween(dari, sampai);
+    }
+
     public LiveData<List<TransaksiWithCount>> getRiwayatWithCount() {
         return transaksiDao.getAllWithCount();
     }

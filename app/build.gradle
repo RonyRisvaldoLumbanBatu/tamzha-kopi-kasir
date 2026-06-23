@@ -35,6 +35,12 @@ android {
     buildFeatures {
         viewBinding true
     }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+        }
+    }
 }
 
 dependencies {
@@ -65,7 +71,7 @@ dependencies {
     implementation 'com.github.DantSu:ESCPOS-ThermalPrinter-Android:3.4.0'
 
     // Export keuangan ke .xlsx (opsional — CSV adalah default, tanpa library tambahan)
-    // implementation 'org.apache.poi:poi-ooxml:5.2.5' // Dinonaktifkan karena butuh minSdk 26
+    implementation 'com.github.SUPERCILEX.poi-android:poi:3.17'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'
