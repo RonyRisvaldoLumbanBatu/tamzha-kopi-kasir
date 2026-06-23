@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     android:orientation="vertical"
     android:padding="@dimen/spacing_md">
 
@@ -15,6 +16,7 @@
         android:textSize="@dimen/text_title"
         android:textStyle="bold" />
 
+    <!-- Kelola Menu -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_menu"
         android:layout_width="match_parent"
@@ -22,18 +24,58 @@
         android:layout_marginBottom="@dimen/spacing_md"
         android:clickable="true"
         android:focusable="true"
+        app:cardBackgroundColor="@color/tamzha_surface"
         app:cardCornerRadius="@dimen/card_radius"
-        app:cardElevation="@dimen/card_elevation">
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/spacing_lg"
-            android:text="@string/title_kelola_menu"
-            android:textColor="@color/tamzha_text"
-            android:textSize="16sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_lg">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_menu_book"
+                app:tint="@color/tamzha_red"
+                android:contentDescription="@string/title_kelola_menu" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title_kelola_menu"
+                    android:textColor="@color/tamzha_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/desc_kelola_menu"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="@color/tamzha_text_secondary"
+                android:contentDescription="@null" />
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Kelola Bahan -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_bahan"
         android:layout_width="match_parent"
@@ -41,34 +83,113 @@
         android:layout_marginBottom="@dimen/spacing_md"
         android:clickable="true"
         android:focusable="true"
+        app:cardBackgroundColor="@color/tamzha_surface"
         app:cardCornerRadius="@dimen/card_radius"
-        app:cardElevation="@dimen/card_elevation">
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/spacing_lg"
-            android:text="@string/title_kelola_bahan"
-            android:textColor="@color/tamzha_text"
-            android:textSize="16sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_lg">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_box"
+                app:tint="@color/tamzha_red"
+                android:contentDescription="@string/title_kelola_bahan" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title_kelola_bahan"
+                    android:textColor="@color/tamzha_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/desc_kelola_bahan"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="@color/tamzha_text_secondary"
+                android:contentDescription="@null" />
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Catat Pengeluaran -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_pengeluaran"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clickable="true"
         android:focusable="true"
+        app:cardBackgroundColor="@color/tamzha_surface"
         app:cardCornerRadius="@dimen/card_radius"
-        app:cardElevation="@dimen/card_elevation">
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/spacing_lg"
-            android:text="@string/title_pengeluaran"
-            android:textColor="@color/tamzha_text"
-            android:textSize="16sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_lg">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_credit_card"
+                app:tint="@color/tamzha_red"
+                android:contentDescription="@string/title_pengeluaran" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title_pengeluaran"
+                    android:textColor="@color/tamzha_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/desc_pengeluaran"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="@color/tamzha_text_secondary"
+                android:contentDescription="@null" />
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>

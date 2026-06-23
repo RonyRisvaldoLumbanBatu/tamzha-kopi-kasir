@@ -1,23 +1,295 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="@dimen/spacing_md">
+    android:background="@color/white"
+    android:fillViewport="true">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/title_pengeluaran"
-        android:textColor="@color/tamzha_text"
-        android:textSize="@dimen/text_title"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_md"
-        android:text="Jenis, pilih bahan, jumlah, biaya, tanggal. Bila BELI_BAHAN → tambah stok.\nTODO: implementasi milestone M4."
-        android:textColor="@color/tamzha_text_secondary" />
+        <!-- ===== Header: tombol kembali + judul ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="@dimen/spacing_md">
 
-</LinearLayout>
+            <ImageButton
+                android:id="@+id/btn_back"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/aksi_kembali"
+                android:padding="@dimen/spacing_xs"
+                android:src="@drawable/ic_arrow_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:text="@string/title_pengeluaran"
+                android:textColor="@color/tamzha_text"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:background="@color/tamzha_line" />
+
+        <!-- ===== Jenis pengeluaran (toggle 2 tombol) ===== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:text="@string/label_jenis_pengeluaran"
+            android:textColor="@color/tamzha_text_secondary"
+            android:textSize="@dimen/text_body" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_beli_bahan"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:text="@string/opsi_beli_bahan"
+                android:textAllCaps="false"
+                app:cornerRadius="@dimen/card_radius"
+                app:strokeColor="@color/tamzha_line" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_lainnya"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/opsi_lainnya"
+                android:textAllCaps="false"
+                app:cornerRadius="@dimen/card_radius"
+                app:strokeColor="@color/tamzha_line" />
+        </LinearLayout>
+
+        <!-- ===== Bahan yang dibeli (tampil jika jenis = Beli bahan) ===== -->
+        <LinearLayout
+            android:id="@+id/container_bahan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_xs"
+                android:text="@string/label_bahan_dibeli"
+                android:textColor="@color/tamzha_text_secondary"
+                android:textSize="@dimen/text_body" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/box_bahan"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_pilih_bahan"
+                app:boxCornerRadiusBottomEnd="@dimen/card_radius"
+                app:boxCornerRadiusBottomStart="@dimen/card_radius"
+                app:boxCornerRadiusTopEnd="@dimen/card_radius"
+                app:boxCornerRadiusTopStart="@dimen/card_radius"
+                app:boxStrokeColor="@color/tamzha_line">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/input_bahan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- ===== Keterangan (tampil jika jenis = Lainnya) ===== -->
+        <LinearLayout
+            android:id="@+id/container_keterangan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_xs"
+                android:text="@string/label_keterangan"
+                android:textColor="@color/tamzha_text_secondary"
+                android:textSize="@dimen/text_body" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/box_keterangan"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:boxCornerRadiusBottomEnd="@dimen/card_radius"
+                app:boxCornerRadiusBottomStart="@dimen/card_radius"
+                app:boxCornerRadiusTopEnd="@dimen/card_radius"
+                app:boxCornerRadiusTopStart="@dimen/card_radius"
+                app:boxStrokeColor="@color/tamzha_line">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input_keterangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_keterangan"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- ===== Jumlah ditambah (kiri) + Total biaya (kanan) ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/container_jumlah"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:text="@string/label_jumlah_ditambah"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="@dimen/text_body" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/box_jumlah"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxCornerRadiusBottomEnd="@dimen/card_radius"
+                    app:boxCornerRadiusBottomStart="@dimen/card_radius"
+                    app:boxCornerRadiusTopEnd="@dimen/card_radius"
+                    app:boxCornerRadiusTopStart="@dimen/card_radius"
+                    app:boxStrokeColor="@color/tamzha_line">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_jumlah"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:text="@string/label_total_biaya"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="@dimen/text_body" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/box_biaya"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxCornerRadiusBottomEnd="@dimen/card_radius"
+                    app:boxCornerRadiusBottomStart="@dimen/card_radius"
+                    app:boxCornerRadiusTopEnd="@dimen/card_radius"
+                    app:boxCornerRadiusTopStart="@dimen/card_radius"
+                    app:boxStrokeColor="@color/tamzha_line"
+                    app:prefixText="Rp ">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_biaya"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Tanggal ===== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:text="@string/label_tanggal"
+            android:textColor="@color/tamzha_text_secondary"
+            android:textSize="@dimen/text_body" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/box_tanggal"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:boxCornerRadiusBottomEnd="@dimen/card_radius"
+            app:boxCornerRadiusBottomStart="@dimen/card_radius"
+            app:boxCornerRadiusTopEnd="@dimen/card_radius"
+            app:boxCornerRadiusTopStart="@dimen/card_radius"
+            app:boxStrokeColor="@color/tamzha_line"
+            app:endIconDrawable="@drawable/ic_calendar"
+            app:endIconMode="custom"
+            app:endIconTint="@color/tamzha_text_secondary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/input_tanggal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===== Info: stok bahan akan bertambah ===== -->
+        <TextView
+            android:id="@+id/info_stok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:background="@drawable/bg_info_box"
+            android:padding="@dimen/spacing_md"
+            android:textColor="@color/tamzha_text_secondary"
+            android:textSize="@dimen/text_caption"
+            android:visibility="gone" />
+
+        <!-- ===== Tombol simpan ===== -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_simpan"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="@string/aksi_simpan_pengeluaran"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/tamzha_red"
+            app:cornerRadius="14dp" />
+
+    </LinearLayout>
+</ScrollView>

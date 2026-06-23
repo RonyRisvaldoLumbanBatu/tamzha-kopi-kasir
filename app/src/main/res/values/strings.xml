@@ -15,10 +15,14 @@
     <string name="title_struk">Struk</string>
     <string name="title_riwayat">Riwayat</string>
     <string name="title_kelola">Kelola</string>
-    <string name="title_kelola_menu">Kelola Menu</string>
-    <string name="title_kelola_bahan">Kelola Bahan</string>
-    <string name="title_pengeluaran">Catat Pengeluaran</string>
-    <string name="title_laporan">Laporan Keuangan</string>
+    <string name="title_kelola_menu">Kelola menu</string>
+    <string name="title_kelola_bahan">Kelola bahan</string>
+    <string name="title_pengeluaran">Catat pengeluaran</string>
+    <string name="title_laporan">Laporan keuangan</string>
+
+    <string name="desc_kelola_menu">Tambah &amp; edit menu + resep</string>
+    <string name="desc_kelola_bahan">Stok bahan baku</string>
+    <string name="desc_pengeluaran">Uang keluar / modal</string>
 
     <!-- Umum -->
     <string name="aksi_bayar">Bayar</string>
@@ -31,4 +35,24 @@
     <string name="kontak_wa">0853-5864-3389</string>
     <string name="kontak_ig">@tamzhakopi</string>
     <string name="kontak_tiktok">@tamzhakopi_</string>
+
+    <!-- Catat Pengeluaran (Layar 13) -->
+    <string name="aksi_kembali">Kembali</string>
+    <string name="label_jenis_pengeluaran">Jenis pengeluaran</string>
+    <string name="opsi_beli_bahan">Beli bahan</string>
+    <string name="opsi_lainnya">Lainnya</string>
+    <string name="label_bahan_dibeli">Bahan yang dibeli</string>
+    <string name="hint_pilih_bahan">Pilih bahan</string>
+    <string name="label_jumlah_ditambah">Jumlah ditambah</string>
+    <string name="label_total_biaya">Total biaya</string>
+    <string name="label_tanggal">Tanggal</string>
+    <string name="label_keterangan">Keterangan</string>
+    <string name="hint_keterangan">Contoh: bayar listrik, sewa tempat, dll</string>
+    <string name="info_stok_bertambah">Stok \"%1$s\" bertambah %2$s %3$s.</string>
+    <string name="aksi_simpan_pengeluaran">Simpan pengeluaran</string>
+    <string name="error_pilih_bahan">Pilih bahan dahulu</string>
+    <string name="error_jumlah_kosong">Isi jumlah bahan</string>
+    <string name="error_biaya_kosong">Isi total biaya</string>
+    <string name="error_keterangan_kosong">Isi keterangan</string>
+    <string name="pesan_pengeluaran_tersimpan">Pengeluaran tersimpan</string>
 </resources>
