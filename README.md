@@ -99,7 +99,7 @@ Yang **sudah jadi** di scaffold ini:
 
 ## 🗺️ Milestone (lihat PRD §9 — tiap item = GitHub Issue)
 
-**Progres: 8 / 11 selesai** ✅ · sisa M8, M9, M10
+**Progres: 9 / 11 selesai** ✅ · sisa M8, M10
 
 - [x] **M0** — Setup project, dependency, tema, struktur, bottom nav
 - [x] **M1** — Data layer (entity + DAO + DB + seed + repository)
@@ -110,7 +110,7 @@ Yang **sudah jadi** di scaffold ini:
 - [x] **M6** — Riwayat transaksi
 - [x] **M7** — Laporan + Export CSV/XLSX
 - [ ] **M8** — Onboarding + Splash
-- [ ] **M9** — Cetak struk thermal ESC/POS
+- [x] **M9** — Cetak struk thermal ESC/POS
 - [ ] **M10** — Polish & unit test (total/kembalian/HPP)
 
 ---
