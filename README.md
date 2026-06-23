@@ -14,7 +14,8 @@ pengeluaran, dan menampilkan ringkasan keuangan yang bisa di-*export* ke Excel.
 | Aspek | Pilihan |
 |---|---|
 | Bahasa | Java |
-| Build | Android Studio + Gradle (AGP 8.5) |
+| Editor | Antigravity IDE 🪐 / Android Studio |
+| Build | Gradle (AGP 8.5) + Android SDK + JDK 17 |
 | minSdk / targetSdk | 24 / 34 |
 | Database | Room (SQLite), offline-first |
 | Arsitektur | MVVM (View → ViewModel → Repository → DAO) + LiveData |
@@ -37,18 +38,37 @@ Kontak: WA `0853-5864-3389` · IG `@tamzhakopi` · TikTok `@tamzhakopi_`
 
 ---
 
-## 🚀 Cara Mulai (saat Android Studio sudah terpasang)
+## 🚀 Cara Mulai
 
-> Kamu **belum perlu** menginstal Java/Android untuk sekadar membaca repo ini.
-> Saat siap coding:
+> Kamu **belum perlu** menginstal apa pun untuk sekadar membaca repo ini.
 
-1. Install **Android Studio** (JDK 17 sudah termasuk di dalamnya).
-2. **Open** folder project ini di Android Studio.
-3. Tunggu **Gradle Sync** selesai — Android Studio otomatis melengkapi *Gradle wrapper*
-   dan mengunduh semua dependency.
-4. Jalankan di emulator / HP (tombol ▶ **Run 'app'**).
+### 1) Ambil kodenya
+Clone ke folder **KOSONG** (⚠️ jangan clone di dalam folder yang sudah berisi repo — bikin folder nyasar):
+```bash
+git clone https://github.com/RonyRisvaldoLumbanBatu/tamzha-kopi-kasir.git
+cd tamzha-kopi-kasir
+git checkout <branch-tugasmu>     # mis. feat/m2-penjualan
+```
 
-Database akan otomatis terisi **data seed menu Tamzha Kopi** saat pertama dijalankan.
+### 2) Tulis kode — pilih editor
+- 🪐 **Antigravity IDE** (dipakai tim — enak, bisa chat & dibantu AI agent). Buka folder project, tulis/edit kode di situ.
+- 🧩 **Android Studio** — alternatif all-in-one (editor + emulator + build jadi satu).
+
+### 3) Build & jalankan app
+Mau editornya apa pun, **build app tetap butuh Android SDK + JDK 17+**. Cara paling gampang dapetin keduanya: **install Android Studio SEKALI** (otomatis dapat Android SDK + emulator + JDK bawaan) — nggak harus dipakai buat nulis kode.
+
+Lalu build lewat **terminal** (bisa dari dalam Antigravity):
+```bash
+# Buat file local.properties (sekali saja) berisi lokasi SDK, contoh:
+#   Windows : sdk.dir=C:/Users/<kamu>/AppData/Local/Android/Sdk
+#   macOS   : sdk.dir=/Users/<kamu>/Library/Android/sdk
+
+./gradlew assembleDebug      # build APK debug   (Windows: gradlew.bat assembleDebug)
+./gradlew installDebug       # pasang ke emulator / HP (USB debugging) lalu buka app-nya
+```
+> `local.properties` otomatis di-*gitignore* (tidak ikut commit). Pertama kali build akan mengunduh Gradle + dependency, jadi agak lama.
+
+Database otomatis terisi **data seed menu Tamzha Kopi** saat app pertama dijalankan.
 
 ---
 
