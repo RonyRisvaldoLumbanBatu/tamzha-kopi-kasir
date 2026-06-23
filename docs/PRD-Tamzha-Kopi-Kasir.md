@@ -22,7 +22,7 @@ Aplikasi kasir untuk warung kopi **Tamzha Kopi**. Dipakai oleh **pemilik toko** 
 
 - **Bahasa:** Java
 - **IDE/Build:** Android Studio, Gradle
-- **minSdk:** 24 (Android 7.0) — **targetSdk:** terbaru
+- **minSdk:** 26 (Android 8.0) — **targetSdk:** terbaru
 - **Database:** Room (SQLite), offline-first
 - **Arsitektur:** MVVM (View → ViewModel → Repository → DAO), dengan `LiveData`
 - **UI:** XML layout + Material Components 3, satu `Activity` + Fragment + Navigation Component, `BottomNavigationView`

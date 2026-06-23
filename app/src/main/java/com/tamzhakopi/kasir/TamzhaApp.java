@@ -9,6 +9,11 @@ import android.app.Application;
  */
 public class TamzhaApp extends Application {
 
+    static {
+        // Bypass MethodHandle issue in Apache POI for Android API < 26
+        System.setProperty("org.apache.poi.util.CleanerUtil.unmap", "false");
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();

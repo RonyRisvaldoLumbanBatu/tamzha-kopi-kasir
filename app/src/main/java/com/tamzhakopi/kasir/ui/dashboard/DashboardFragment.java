@@ -23,6 +23,7 @@ import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.tamzhakopi.kasir.R;
 import com.tamzhakopi.kasir.data.repository.TamzhaRepository;
+import com.tamzhakopi.kasir.util.CurrencyUtil;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -109,7 +110,7 @@ public class DashboardFragment extends Fragment {
         if (liveDataMasuk != null) {
             liveDataMasuk.observe(getViewLifecycleOwner(), masuk -> {
                 nilaiMasuk = (masuk != null) ? masuk : 0;
-                if (tvUangMasuk != null) tvUangMasuk.setText(formatRupiah(nilaiMasuk));
+                if (tvUangMasuk != null) tvUangMasuk.setText(CurrencyUtilformat(nilaiMasuk));
                 updateSelisih();
             });
         }
@@ -118,7 +119,7 @@ public class DashboardFragment extends Fragment {
         if (liveDataKeluar != null) {
             liveDataKeluar.observe(getViewLifecycleOwner(), keluar -> {
                 nilaiKeluar = (keluar != null) ? keluar : 0;
-                if (tvUangKeluar != null) tvUangKeluar.setText(formatRupiah(nilaiKeluar));
+                if (tvUangKeluar != null) tvUangKeluar.setText(CurrencyUtil.format(nilaiKeluar));
                 updateSelisih();
             });
         }
@@ -137,7 +138,7 @@ public class DashboardFragment extends Fragment {
     private void updateSelisih() {
         int selisih = nilaiMasuk - nilaiKeluar;
         if (tvSelisihLaba != null) {
-            tvSelisihLaba.setText(formatRupiah(selisih));
+            tvSelisihLaba.setText(CurrencyUtil.format(selisih));
         }
     }
 
@@ -231,7 +232,7 @@ public class DashboardFragment extends Fragment {
         // Fungsi ini sekarang digantikan oleh updateMenuTerlarisUI yang dipanggil dari observer
     }
 
-    private String formatRupiah(int number) {
+    private String CurrencyUtilformat(int number) {
         NumberFormat localeFormat = NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
         String result = localeFormat.format(number).replaceAll(",00", "");
         // Jika format bawaan kurang pas dengan "Rp 2.450.000", kita bisa manual replace

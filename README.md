@@ -15,7 +15,7 @@ pengeluaran, dan menampilkan ringkasan keuangan yang bisa di-*export* ke Excel.
 |---|---|
 | Bahasa | Java |
 | Build | Android Studio + Gradle (AGP 8.5) |
-| minSdk / targetSdk | 24 / 34 |
+| minSdk / targetSdk | 26 / 34 |
 | Database | Room (SQLite), offline-first |
 | Arsitektur | MVVM (View → ViewModel → Repository → DAO) + LiveData |
 | UI | XML + Material 3, single-Activity + Navigation Component + BottomNavigationView |
