@@ -66,6 +66,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     AppDatabase.class,
                                     DB_NAME)
                             .addCallback(SEED_CALLBACK)
+                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }

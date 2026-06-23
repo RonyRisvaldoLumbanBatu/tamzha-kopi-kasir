@@ -33,5 +33,8 @@ out/
 .navigation/
 *.hprof
 
+# Editor (VS Code / Antigravity) — pengaturan lokal per-mesin
+.vscode/
+
 # Claude Code (pengaturan lokal per-mesin)
 .claude/settings.local.json

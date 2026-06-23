@@ -65,7 +65,7 @@
                 android:insetBottom="0dp"
                 android:padding="0dp"
                 app:backgroundTint="@color/tamzha_red_tint"
-                app:icon="@android:drawable/stat_sys_download"
+                app:icon="@drawable/ic_download"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="18dp"
@@ -142,7 +142,7 @@
                         android:id="@+id/tv_uang_masuk"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Rp 2.450.000"
+                        android:text="Rp 0"
                         android:textColor="@color/tamzha_success"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -176,7 +176,7 @@
                         android:id="@+id/tv_uang_keluar"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Rp 820.000"
+                        android:text="Rp 0"
                         android:textColor="@color/tamzha_danger"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -211,7 +211,7 @@
                     android:id="@+id/tv_selisih_laba"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rp 1.630.000"
+                    android:text="Rp 0"
                     android:textColor="@color/tamzha_text"
                     android:textSize="20sp"
                     android:textStyle="bold" />

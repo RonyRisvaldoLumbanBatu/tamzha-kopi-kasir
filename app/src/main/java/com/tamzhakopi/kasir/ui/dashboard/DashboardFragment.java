@@ -24,9 +24,9 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.tamzhakopi.kasir.R;
 import com.tamzhakopi.kasir.data.repository.TamzhaRepository;
 import com.tamzhakopi.kasir.util.CurrencyUtil;
+import com.tamzhakopi.kasir.util.DateUtil;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 /**
@@ -88,15 +88,10 @@ public class DashboardFragment extends Fragment {
     }
 
     private void loadDashboardData(boolean isMingguIni) {
-        Calendar calendar = Calendar.getInstance();
-        long sampai = calendar.getTimeInMillis();
-
-        if (isMingguIni) {
-            calendar.add(Calendar.DAY_OF_YEAR, -7);
-        } else {
-            calendar.add(Calendar.DAY_OF_YEAR, -30);
-        }
-        long dari = calendar.getTimeInMillis();
+        // Periode kalender sesuai PRD §5 poin 7: "minggu ini" / "bulan ini".
+        long[] rentang = isMingguIni ? DateUtil.rentangMingguIni() : DateUtil.rentangBulanIni();
+        long dari = rentang[0];
+        long sampai = rentang[1];
 
         // Bersihkan observer lama
         if (liveDataMasuk != null) liveDataMasuk.removeObservers(getViewLifecycleOwner());
