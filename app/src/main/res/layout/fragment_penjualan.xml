@@ -1,30 +1,219 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="@dimen/spacing_md">
+    android:background="@color/tamzha_surface">
 
-    <TextView
+    <!-- Search Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_search"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_md"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/spacing_md">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_penjualan"
+                app:tint="@color/tamzha_text_secondary" />
+
+            <EditText
+                android:id="@+id/et_search"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:hint="Cari kopi, teh, coklat..."
+                android:inputType="text"
+                android:textColor="@color/tamzha_text"
+                android:textColorHint="@color/tamzha_text_secondary"
+                android:textSize="@dimen/text_body"
+                android:layout_marginStart="8dp"
+                android:imeOptions="actionSearch"
+                android:singleLine="true" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Categories Filter Horizontal Scroll -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_categories"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginTop="@dimen/spacing_sm"
+        app:layout_constraintTop_toBottomOf="@id/card_search"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_sm">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cat_all"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Semua"
+                android:textColor="@color/tamzha_text"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cat_coffee"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Kopi"
+                android:textColor="@color/tamzha_text"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cat_non_coffee"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Non Kopi"
+                android:textColor="@color/tamzha_text"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cat_tea"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Teh"
+                android:textColor="@color/tamzha_text" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- Menu Grid RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_menu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingHorizontal="@dimen/spacing_sm"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="2"
+        tools:listitem="@layout/item_menu"
+        app:layout_constraintTop_toBottomOf="@id/scroll_categories"
+        app:layout_constraintBottom_toTopOf="@id/card_cart_summary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Empty View State -->
+    <LinearLayout
+        android:id="@+id/layout_empty_menu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/title_penjualan"
-        android:textColor="@color/tamzha_text"
-        android:textSize="@dimen/text_title"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/rv_menu"
+        app:layout_constraintBottom_toBottomOf="@id/rv_menu"
+        app:layout_constraintStart_toStartOf="@id/rv_menu"
+        app:layout_constraintEnd_toEndOf="@id/rv_menu">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/spacing_md"
-        android:layout_weight="1"
-        android:text="Cari, kategori, grid menu, ringkasan pesanan.\nTODO: implementasi milestone M2."
-        android:textColor="@color/tamzha_text_secondary" />
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/ic_menu_book"
+            app:tint="@color/tamzha_text_secondary" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_bayar"
-        android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="Menu tidak ditemukan"
+            android:textColor="@color/tamzha_text_secondary"
+            android:textSize="@dimen/text_body" />
+
+    </LinearLayout>
+
+    <!-- Bottom Cart Summary Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_cart_summary"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/aksi_bayar" />
+        android:layout_margin="@dimen/spacing_md"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:strokeColor="@color/tamzha_red_tint"
+        app:strokeWidth="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-</LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_cart_total_qty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="@dimen/text_caption"
+                    android:text="0 item terpilih" />
+
+                <TextView
+                    android:id="@+id/tv_cart_total_harga"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/tamzha_red"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold"
+                    android:text="Rp 0" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_bayar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bayar"
+                android:textStyle="bold"
+                app:cornerRadius="8dp"
+                android:backgroundTint="@color/tamzha_red" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
