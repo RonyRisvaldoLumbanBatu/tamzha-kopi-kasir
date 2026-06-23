@@ -14,6 +14,8 @@ import com.tamzhakopi.kasir.data.local.dao.TransaksiDao;
 import com.tamzhakopi.kasir.data.local.entity.Bahan;
 import com.tamzhakopi.kasir.data.local.entity.ItemTransaksi;
 import com.tamzhakopi.kasir.data.local.entity.Menu;
+import com.tamzhakopi.kasir.data.local.entity.MenuBahan;
+import com.tamzhakopi.kasir.data.local.entity.ResepDetail;
 import com.tamzhakopi.kasir.data.local.entity.Pengeluaran;
 import com.tamzhakopi.kasir.data.local.entity.Transaksi;
 import com.tamzhakopi.kasir.data.local.entity.TransaksiWithCount;
@@ -54,8 +56,41 @@ public class TamzhaRepository {
         AppDatabase.databaseWriteExecutor.execute(() -> menuDao.insert(menu));
     }
 
+    public void simpanMenuDenganResep(Menu menu, List<MenuBahan> resep) {
+        AppDatabase.databaseWriteExecutor.execute(() -> db.runInTransaction(() -> {
+            long menuId;
+            if (menu.id == 0) {
+                menuId = menuDao.insert(menu);
+            } else {
+                menuDao.update(menu);
+                menuId = menu.id;
+                menuBahanDao.deleteByMenu(menuId);
+            }
+            for (MenuBahan mb : resep) {
+                mb.menuId = menuId;
+            }
+            menuBahanDao.insertAll(resep);
+        }));
+    }
+
+    public void hapusMenu(Menu menu) {
+        AppDatabase.databaseWriteExecutor.execute(() -> menuDao.delete(menu));
+    }
+
     public void simpanBahan(Bahan bahan) {
         AppDatabase.databaseWriteExecutor.execute(() -> bahanDao.insert(bahan));
+    }
+
+    public void updateBahan(Bahan bahan) {
+        AppDatabase.databaseWriteExecutor.execute(() -> bahanDao.update(bahan));
+    }
+
+    public void hapusBahan(Bahan bahan) {
+        AppDatabase.databaseWriteExecutor.execute(() -> bahanDao.delete(bahan));
+    }
+
+    public LiveData<List<ResepDetail>> getResepDetailByMenu(long menuId) {
+        return menuBahanDao.getResepDetailByMenu(menuId);
     }
 
     // ===== Transaksi (PRD §5 poin 6) =====
