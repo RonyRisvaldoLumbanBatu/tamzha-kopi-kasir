@@ -118,4 +118,13 @@ public class TamzhaRepository {
             transaksiDao.deleteAll();
         }));
     }
+
+    // ===== Dashboard (M5) =====
+    public LiveData<List<TransaksiDao.PenjualanHarian>> getPenjualanHarian(long dari, long sampai) {
+        return transaksiDao.getPenjualanHarian(dari, sampai);
+    }
+
+    public LiveData<List<ItemTransaksiDao.MenuTerlaris>> getMenuTerlaris(long dari, long sampai, int limit) {
+        return itemTransaksiDao.getMenuTerlarisLiveData(dari, sampai, limit);
+    }
 }

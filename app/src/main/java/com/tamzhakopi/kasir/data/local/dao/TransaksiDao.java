@@ -44,9 +44,21 @@ public interface TransaksiDao {
     @Query("SELECT COALESCE(SUM(total), 0) FROM transaksi WHERE tanggal BETWEEN :dari AND :sampai")
     LiveData<Integer> totalMasukBetween(long dari, long sampai);
 
+    /** Penjualan harian untuk grafik (Dashboard, M5). */
+    @Query("SELECT STRFTIME('%Y-%m-%d', datetime(tanggal/1000, 'unixepoch')) AS tanggalStr, SUM(total) AS total " +
+            "FROM transaksi WHERE tanggal BETWEEN :dari AND :sampai " +
+            "GROUP BY tanggalStr ORDER BY tanggalStr ASC")
+    LiveData<List<PenjualanHarian>> getPenjualanHarian(long dari, long sampai);
+
     @Query("DELETE FROM transaksi")
     void deleteAll();
 
     @Query("DELETE FROM item_transaksi")
     void deleteAllItems();
+
+    /** Proyeksi penjualan per hari (Dashboard). */
+    class PenjualanHarian {
+        public String tanggalStr;
+        public int total;
+    }
 }
