@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.tamzhakopi.kasir.data.local.entity.TransaksiWithCount;
 import com.tamzhakopi.kasir.databinding.FragmentRiwayatBinding;
 import com.tamzhakopi.kasir.util.CurrencyUtil;
+import com.tamzhakopi.kasir.R;
 
 import java.util.List;
 
@@ -47,7 +48,10 @@ public class RiwayatFragment extends Fragment {
 
     private void setupRecyclerView() {
         adapter = new RiwayatAdapter(transaksi -> {
-            // TODO: Navigasi ke detail struk
+            Bundle bundle = new Bundle();
+            bundle.putLong("transaksiId", transaksi.id);
+            androidx.navigation.Navigation.findNavController(requireView())
+                    .navigate(R.id.action_riwayat_to_struk, bundle);
         });
         binding.rvRiwayat.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.rvRiwayat.setAdapter(adapter);

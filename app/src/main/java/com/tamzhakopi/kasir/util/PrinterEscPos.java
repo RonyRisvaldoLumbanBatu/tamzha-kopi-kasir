@@ -44,4 +44,45 @@ public final class PrinterEscPos {
         sb.append("[C]\n[C]Terima kasih :)\n");
         return sb.toString();
     }
+
+    /**
+     * Mengubah template ESC/POS menjadi format teks monospaced 32 karakter
+     * agar bisa ditampilkan sebagai preview struk di layar HP.
+     */
+    public static String formatUntukPreview(String strukText) {
+        if (strukText == null) return "";
+        String[] lines = strukText.split("\n");
+        StringBuilder sb = new StringBuilder();
+        for (String line : lines) {
+            // Hapus tag HTML bold
+            String cleanLine = line.replaceAll("(?i)<b>", "").replaceAll("(?i)</b>", "");
+            if (cleanLine.startsWith("[C]")) {
+                String text = cleanLine.substring(3).trim();
+                int padding = (32 - text.length()) / 2;
+                if (padding > 0) {
+                    for (int i = 0; i < padding; i++) {
+                        sb.append(' ');
+                    }
+                }
+                sb.append(text).append("\n");
+            } else if (cleanLine.contains("[R]")) {
+                int idx = cleanLine.indexOf("[R]");
+                String left = cleanLine.substring(0, idx).replace("[L]", "").trim();
+                String right = cleanLine.substring(idx + 3).trim();
+                int spaceCount = 32 - left.length() - right.length();
+                sb.append(left);
+                if (spaceCount > 0) {
+                    for (int i = 0; i < spaceCount; i++) {
+                        sb.append(' ');
+                    }
+                }
+                sb.append(right).append("\n");
+            } else {
+                String text = cleanLine.replace("[L]", "").trim();
+                sb.append(text).append("\n");
+            }
+        }
+        return sb.toString();
+    }
 }
+
