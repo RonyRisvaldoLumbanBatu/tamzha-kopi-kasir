@@ -21,6 +21,8 @@ import com.tamzhakopi.kasir.data.local.AppDatabase;
 import com.tamzhakopi.kasir.data.local.entity.Menu;
 import com.tamzhakopi.kasir.util.CurrencyUtil;
 
+import androidx.lifecycle.ViewModelProvider;
+import com.tamzhakopi.kasir.data.local.entity.ItemTransaksi;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +35,7 @@ public class PenjualanFragment extends Fragment {
 
     private MenuAdapter adapter;
     private List<Menu> fullMenuList = new ArrayList<>();
-    private final Map<Long, Integer> cart = new HashMap<>();
+    private KeranjangViewModel keranjangViewModel;
 
     private String currentSearchQuery = "";
     private String selectedKategori = "SEMUA";
@@ -51,6 +53,8 @@ public class PenjualanFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        keranjangViewModel = new ViewModelProvider(requireActivity()).get(KeranjangViewModel.class);
+
         initViews(view);
         setupRecyclerView(view);
         setupSearch(view);
@@ -61,11 +65,10 @@ public class PenjualanFragment extends Fragment {
     private void initViews(View view) {
         tvItemCount = view.findViewById(R.id.tv_item_count);
         tvTotalPrice = view.findViewById(R.id.tv_total_price);
-        updateSummary();
 
         View btnBayar = view.findViewById(R.id.btn_bayar);
         btnBayar.setOnClickListener(v -> {
-            if (!cart.isEmpty()) {
+            if (keranjangViewModel.getKeranjang().getValue() != null && !keranjangViewModel.getKeranjang().getValue().isEmpty()) {
                 Navigation.findNavController(v).navigate(R.id.action_penjualan_to_pembayaran);
             }
         });
@@ -74,15 +77,20 @@ public class PenjualanFragment extends Fragment {
     private void setupRecyclerView(View view) {
         RecyclerView rvMenu = view.findViewById(R.id.rv_menu);
         adapter = new MenuAdapter(menu -> {
-            // Logic klik menu: tambah ke keranjang (Simple toggle/increment)
-            long id = menu.id;
-            if (cart.containsKey(id)) {
-                cart.remove(id); // Untuk demo ini kita pakai toggle pilih/tidak
-            } else {
-                cart.put(id, 1);
+            boolean inCart = false;
+            if (keranjangViewModel.getKeranjang().getValue() != null) {
+                for (ItemTransaksi item : keranjangViewModel.getKeranjang().getValue()) {
+                    if (item.menuId == menu.id) {
+                        inCart = true;
+                        break;
+                    }
+                }
             }
-            adapter.updateCart(cart);
-            updateSummary();
+            if (inCart) {
+                keranjangViewModel.hapusItem(menu);
+            } else {
+                keranjangViewModel.tambahItem(menu);
+            }
         });
         rvMenu.setAdapter(adapter);
     }
@@ -133,7 +141,26 @@ public class PenjualanFragment extends Fragment {
             if (menus != null) {
                 this.fullMenuList = menus;
                 applyFilter();
-                updateSummary();
+            }
+        });
+
+        keranjangViewModel.getKeranjang().observe(getViewLifecycleOwner(), items -> {
+            Map<Long, Integer> newCart = new HashMap<>();
+            int totalItem = 0;
+            int totalPrice = 0;
+            for (ItemTransaksi item : items) {
+                newCart.put(item.menuId, item.qty);
+                totalItem += item.qty;
+                totalPrice += item.subtotal;
+            }
+            adapter.updateCart(newCart);
+            tvItemCount.setText(getString(R.string.format_item_dipesan, totalItem));
+            tvTotalPrice.setText(CurrencyUtil.format(totalPrice));
+
+            View btnBayar = getView() != null ? getView().findViewById(R.id.btn_bayar) : null;
+            if (btnBayar != null) {
+                btnBayar.setEnabled(!items.isEmpty());
+                btnBayar.setAlpha(items.isEmpty() ? 0.5f : 1.0f);
             }
         });
     }
@@ -149,21 +176,5 @@ public class PenjualanFragment extends Fragment {
             }
         }
         adapter.submitList(filteredList);
-    }
-
-    private void updateSummary() {
-        int totalItem = 0;
-        int totalPrice = 0;
-
-        for (Menu m : fullMenuList) {
-            Integer qty = cart.get(m.id);
-            if (qty != null) {
-                totalItem += qty;
-                totalPrice += (m.hargaJual * qty);
-            }
-        }
-
-        tvItemCount.setText(getString(R.string.format_item_dipesan, totalItem));
-        tvTotalPrice.setText(CurrencyUtil.format(totalPrice));
     }
 }
