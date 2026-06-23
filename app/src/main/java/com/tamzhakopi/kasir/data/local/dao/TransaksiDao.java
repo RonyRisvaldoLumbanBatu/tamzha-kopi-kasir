@@ -25,6 +25,9 @@ public interface TransaksiDao {
     @Query("SELECT * FROM transaksi WHERE id = :id")
     Transaksi getById(long id);
 
+    @Query("SELECT * FROM transaksi ORDER BY tanggal DESC LIMIT 1")
+    Transaksi getLatest();
+
     @Query("SELECT t.id, t.tanggal, t.total, t.bayar, t.kembalian, COALESCE(SUM(it.qty), 0) AS totalItems " +
            "FROM transaksi t " +
            "LEFT JOIN item_transaksi it ON t.id = it.transaksiId " +

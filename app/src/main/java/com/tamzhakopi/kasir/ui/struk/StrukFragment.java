@@ -1,26 +1,32 @@
 package com.tamzhakopi.kasir.ui.struk;
 
-import android.graphics.Color;
+import android.Manifest;
+import android.bluetooth.BluetoothAdapter;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
-import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.Navigation;
 
-import com.tamzhakopi.kasir.R;
+import com.dantsu.escposprinter.EscPosPrinter;
+import com.dantsu.escposprinter.connection.bluetooth.BluetoothConnection;
+import com.dantsu.escposprinter.connection.bluetooth.BluetoothPrintersConnections;
+import com.tamzhakopi.kasir.data.local.AppDatabase;
 import com.tamzhakopi.kasir.data.local.entity.ItemTransaksi;
-import com.tamzhakopi.kasir.ui.penjualan.KeranjangViewModel;
-import com.tamzhakopi.kasir.util.CurrencyUtil;
-import com.tamzhakopi.kasir.util.DateUtil;
+import com.tamzhakopi.kasir.data.local.entity.Transaksi;
+import com.tamzhakopi.kasir.databinding.FragmentStrukBinding;
+import com.tamzhakopi.kasir.util.PrinterEscPos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,166 +37,228 @@ import java.util.List;
  */
 public class StrukFragment extends Fragment {
 
-    private KeranjangViewModel keranjangViewModel;
+    private FragmentStrukBinding binding;
+    private long transaksiId = -1;
+    private Transaksi loadedTransaksi;
+    private List<ItemTransaksi> loadedItems;
+    private BluetoothConnection[] pairedDevices = new BluetoothConnection[0];
 
-    private TextView tvTanggalJam;
-    private LinearLayout layoutItemsContainer;
-    private TextView tvReceiptTotal;
-    private TextView tvReceiptBayar;
-    private TextView tvReceiptKembalian;
+    private final String[] BLE_PERMISSIONS = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S 
+            ? new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN}
+            : new String[0];
 
-    private List<ItemTransaksi> cartItems = new ArrayList<>();
-    private long tanggal = 0;
-    private int bayar = 0;
-    private int kembalian = 0;
-    private int total = 0;
+    private final ActivityResultLauncher<String[]> requestPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+                boolean allGranted = true;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    Boolean connectGranted = result.get(Manifest.permission.BLUETOOTH_CONNECT);
+                    allGranted = (connectGranted != null && connectGranted);
+                }
+                if (allGranted) {
+                    loadBluetoothPrinters();
+                } else {
+                    binding.tvPrinterStatus.setText("Izin Bluetooth Connect ditolak. Silakan aktifkan di Pengaturan.");
+                    Toast.makeText(getContext(), "Izin Bluetooth dibutuhkan untuk mencetak.", Toast.LENGTH_LONG).show();
+                }
+            });
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_struk, container, false);
+        binding = FragmentStrukBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        keranjangViewModel = new ViewModelProvider(requireActivity()).get(KeranjangViewModel.class);
-
-        // Read arguments passed from PembayaranFragment
+        // Load Arguments
         if (getArguments() != null) {
-            tanggal = getArguments().getLong("tanggal", System.currentTimeMillis());
-            bayar = getArguments().getInt("bayar", 0);
-            kembalian = getArguments().getInt("kembalian", 0);
-        } else {
-            tanggal = System.currentTimeMillis();
+            transaksiId = getArguments().getLong("transaksiId", -1);
         }
 
-        total = keranjangViewModel.getTotal();
-        if (keranjangViewModel.getKeranjang().getValue() != null) {
-            cartItems = new ArrayList<>(keranjangViewModel.getKeranjang().getValue());
-        }
+        loadTransaksiData();
 
-        initViews(view);
-        setupReceiptData();
-        setupListeners(view);
-        setupBackPressed();
+        // Setup Bluetooth
+        binding.btnRefreshPrinters.setOnClickListener(v -> checkBluetoothAndLoadPrinters());
+        checkBluetoothAndLoadPrinters();
+
+        // Setup Print & Share Buttons
+        binding.btnCetak.setOnClickListener(v -> printStruk());
+        binding.btnBagikan.setOnClickListener(v -> shareStrukText());
     }
 
-    private void initViews(View view) {
-        tvTanggalJam = view.findViewById(R.id.tv_tanggal_jam);
-        layoutItemsContainer = view.findViewById(R.id.layout_items_container);
-        tvReceiptTotal = view.findViewById(R.id.tv_receipt_total);
-        tvReceiptBayar = view.findViewById(R.id.tv_receipt_bayar);
-        tvReceiptKembalian = view.findViewById(R.id.tv_receipt_kembalian);
-    }
+    private void loadTransaksiData() {
+        AppDatabase db = AppDatabase.getInstance(requireContext());
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            Transaksi transaksi = null;
+            List<ItemTransaksi> items = null;
 
-    private void setupReceiptData() {
-        tvTanggalJam.setText(DateUtil.formatTanggalJam(tanggal));
-        tvReceiptTotal.setText(CurrencyUtil.format(total));
-        tvReceiptBayar.setText(CurrencyUtil.format(bayar));
-        tvReceiptKembalian.setText(CurrencyUtil.format(kembalian));
+            if (transaksiId > 0) {
+                transaksi = db.transaksiDao().getById(transaksiId);
+                if (transaksi != null) {
+                    items = db.itemTransaksiDao().getByTransaksi(transaksi.id);
+                }
+            }
 
-        populateItems();
-    }
+            // Jika id tidak dikirim atau tidak ditemukan, muat transaksi terakhir
+            if (transaksi == null) {
+                transaksi = db.transaksiDao().getLatest();
+                if (transaksi != null) {
+                    items = db.itemTransaksiDao().getByTransaksi(transaksi.id);
+                }
+            }
 
-    private void populateItems() {
-        layoutItemsContainer.removeAllViews();
-        for (ItemTransaksi item : cartItems) {
-            // Container for this item block
-            LinearLayout itemBlock = new LinearLayout(requireContext());
-            itemBlock.setOrientation(LinearLayout.VERTICAL);
-            itemBlock.setPadding(0, 4, 0, 8);
 
-            // Item name
-            TextView tvName = new TextView(requireContext());
-            tvName.setText(item.namaMenu);
-            tvName.setTextColor(Color.parseColor("#1A1A1A"));
-            tvName.setTextSize(14);
-            tvName.setTypeface(null, android.graphics.Typeface.BOLD);
 
-            // Detail row (qty x price, and subtotal)
-            LinearLayout rowDetail = new LinearLayout(requireContext());
-            rowDetail.setOrientation(LinearLayout.HORIZONTAL);
+            final Transaksi finalTransaksi = transaksi;
+            final List<ItemTransaksi> finalItems = items;
 
-            TextView tvQtyPrice = new TextView(requireContext());
-            tvQtyPrice.setText(item.qty + " x " + CurrencyUtil.format(item.hargaSatuan));
-            tvQtyPrice.setTextColor(Color.parseColor("#6B6B6B"));
-            tvQtyPrice.setTextSize(13);
-
-            TextView tvSubtotal = new TextView(requireContext());
-            tvSubtotal.setText(CurrencyUtil.format(item.subtotal));
-            tvSubtotal.setTextColor(Color.parseColor("#1A1A1A"));
-            tvSubtotal.setTextSize(13);
-            tvSubtotal.setGravity(android.view.Gravity.END);
-
-            LinearLayout.LayoutParams lpQty = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            rowDetail.addView(tvQtyPrice, lpQty);
-            rowDetail.addView(tvSubtotal);
-
-            itemBlock.addView(tvName);
-            itemBlock.addView(rowDetail);
-
-            layoutItemsContainer.addView(itemBlock);
-        }
-    }
-
-    private void setupListeners(View view) {
-        // Cetak button
-        view.findViewById(R.id.btn_cetak).setOnClickListener(v -> {
-            Toast.makeText(requireContext(), "Mencetak struk... (Printer thermal diimplementasikan pada M9)", Toast.LENGTH_LONG).show();
-        });
-
-        // Bagikan button
-        view.findViewById(R.id.btn_bagikan).setOnClickListener(v -> shareReceipt());
-
-        // Selesai button
-        view.findViewById(R.id.btn_struk_selesai).setOnClickListener(v -> finishTransaction());
-    }
-
-    private void shareReceipt() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("=== Tamzha Kopi ===\n");
-        sb.append("WA: 0853-5864-3389\n");
-        sb.append("IG: @tamzhakopi\n");
-        sb.append(DateUtil.formatTanggalJam(tanggal)).append("\n");
-        sb.append("----------------------------\n");
-        for (ItemTransaksi item : cartItems) {
-            sb.append(item.namaMenu).append("\n");
-            sb.append(item.qty).append(" x ").append(CurrencyUtil.format(item.hargaSatuan))
-                    .append("   ").append(CurrencyUtil.format(item.subtotal)).append("\n");
-        }
-        sb.append("----------------------------\n");
-        sb.append("Total: ").append(CurrencyUtil.format(total)).append("\n");
-        sb.append("Tunai: ").append(CurrencyUtil.format(bayar)).append("\n");
-        sb.append("Kembalian: ").append(CurrencyUtil.format(kembalian)).append("\n");
-        sb.append("----------------------------\n");
-        sb.append("Terima Kasih!\nSilakan Datang Kembali\n");
-
-        android.content.Intent sendIntent = new android.content.Intent();
-        sendIntent.setAction(android.content.Intent.ACTION_SEND);
-        sendIntent.putExtra(android.content.Intent.EXTRA_TEXT, sb.toString());
-        sendIntent.setType("text/plain");
-
-        android.content.Intent shareIntent = android.content.Intent.createChooser(sendIntent, null);
-        startActivity(shareIntent);
-    }
-
-    private void finishTransaction() {
-        keranjangViewModel.kosongkan();
-        if (getView() != null) {
-            Navigation.findNavController(getView()).popBackStack(R.id.penjualanFragment, false);
-        }
-    }
-
-    private void setupBackPressed() {
-        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                finishTransaction();
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    loadedTransaksi = finalTransaksi;
+                    loadedItems = finalItems;
+                    displayStrukPreview();
+                });
             }
         });
+    }
+
+    private void displayStrukPreview() {
+        if (loadedTransaksi == null || loadedItems == null) {
+            binding.tvStrukPreview.setText("Data transaksi tidak tersedia.");
+            return;
+        }
+        String escPosText = PrinterEscPos.susunStruk(loadedTransaksi, loadedItems);
+        String previewText = PrinterEscPos.formatUntukPreview(escPosText);
+        binding.tvStrukPreview.setText(previewText);
+    }
+
+    private void checkBluetoothAndLoadPrinters() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            boolean hasConnect = ContextCompat.checkSelfPermission(requireContext(), 
+                    Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED;
+            if (!hasConnect) {
+                requestPermissionLauncher.launch(BLE_PERMISSIONS);
+                return;
+            }
+        }
+
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (adapter == null) {
+            binding.tvPrinterStatus.setText("Perangkat ini tidak mendukung Bluetooth.");
+            return;
+        }
+        if (!adapter.isEnabled()) {
+            binding.tvPrinterStatus.setText("Bluetooth nonaktif. Silakan aktifkan Bluetooth.");
+            return;
+        }
+
+        loadBluetoothPrinters();
+    }
+
+    private void loadBluetoothPrinters() {
+        try {
+            BluetoothPrintersConnections printers = new BluetoothPrintersConnections();
+            pairedDevices = printers.getList();
+
+            if (pairedDevices == null || pairedDevices.length == 0) {
+                binding.tvPrinterStatus.setText("Tidak ada printer Bluetooth yang terpasang (paired).");
+                ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(),
+                        android.R.layout.simple_spinner_item, new String[]{"Tidak ada printer"});
+                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                binding.spinnerPrinters.setAdapter(adapter);
+                return;
+            }
+
+            String[] names = new String[pairedDevices.length];
+            for (int i = 0; i < pairedDevices.length; i++) {
+                BluetoothConnection dev = pairedDevices[i];
+                try {
+                    names[i] = dev.getDevice().getName() + " (" + dev.getDevice().getAddress() + ")";
+                } catch (SecurityException e) {
+                    names[i] = "Printer Bluetooth (" + dev.getDevice().getAddress() + ")";
+                }
+            }
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(),
+                    android.R.layout.simple_spinner_item, names);
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            binding.spinnerPrinters.setAdapter(adapter);
+
+            binding.tvPrinterStatus.setText("Ditemukan " + pairedDevices.length + " printer terpasang.");
+        } catch (Exception e) {
+            binding.tvPrinterStatus.setText("Gagal memuat printer: " + e.getMessage());
+        }
+    }
+
+    private void printStruk() {
+        if (loadedTransaksi == null || loadedItems == null) {
+            Toast.makeText(getContext(), "Transaksi belum dimuat.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (pairedDevices == null || pairedDevices.length == 0) {
+            Toast.makeText(getContext(), "Tidak ada printer Bluetooth terpasang.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int selectedPosition = binding.spinnerPrinters.getSelectedItemPosition();
+        if (selectedPosition < 0 || selectedPosition >= pairedDevices.length) {
+            Toast.makeText(getContext(), "Pilih printer Bluetooth terlebih dahulu.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        BluetoothConnection connection = pairedDevices[selectedPosition];
+        binding.tvPrinterStatus.setText("Mencetak...");
+
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            try {
+                // DPI = 203, Lebar kertas printer = 48mm (untuk printer 58mm), 32 karakter per baris
+                EscPosPrinter printer = new EscPosPrinter(connection, 203, 48f, 32);
+                String formattedText = PrinterEscPos.susunStruk(loadedTransaksi, loadedItems);
+                printer.printFormattedText(formattedText);
+                printer.disconnectPrinter();
+
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        binding.tvPrinterStatus.setText("Struk berhasil dicetak.");
+                        Toast.makeText(getContext(), "Struk berhasil dicetak", Toast.LENGTH_SHORT).show();
+                    });
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        binding.tvPrinterStatus.setText("Gagal mencetak: " + e.getMessage());
+                        Toast.makeText(getContext(), "Gagal mencetak: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    });
+                }
+            }
+        });
+    }
+
+    private void shareStrukText() {
+        if (loadedTransaksi == null || loadedItems == null) {
+            Toast.makeText(getContext(), "Transaksi belum dimuat.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String escPosText = PrinterEscPos.susunStruk(loadedTransaksi, loadedItems);
+        String previewText = PrinterEscPos.formatUntukPreview(escPosText);
+
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Struk " + PrinterEscPos.NAMA_TOKO);
+        shareIntent.putExtra(Intent.EXTRA_TEXT, previewText);
+        startActivity(Intent.createChooser(shareIntent, "Bagikan Struk via"));
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
