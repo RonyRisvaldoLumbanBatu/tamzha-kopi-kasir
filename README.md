@@ -97,15 +97,17 @@ Yang **sudah jadi** di scaffold ini:
 
 ---
 
-## 🗺️ Milestone (lihat PRD §9 — tiap item bisa jadi GitHub Issue)
+## 🗺️ Milestone (lihat PRD §9 — tiap item = GitHub Issue)
+
+**Progres: 5 / 11 selesai** ✅ · 2 sedang dikerjakan 🔨
 
 - [x] **M0** — Setup project, dependency, tema, struktur, bottom nav
-- [ ] **M1** — Data layer (entity + DAO + DB + seed) — *kerangka sudah ada, lengkapi resep/query bila perlu*
-- [ ] **M2** — Penjualan → Pembayaran → Struk
-- [ ] **M3** — Kelola menu (+resep, HPP) & Kelola bahan
-- [ ] **M4** — Catat pengeluaran (tambah stok bila beli bahan)
-- [ ] **M5** — Dashboard (agregasi + grafik + menu terlaris)
-- [ ] **M6** — Riwayat transaksi
+- [x] **M1** — Data layer (entity + DAO + DB + seed + repository)
+- [ ] 🔨 **M2** — Penjualan → Pembayaran → Struk — *@GibranAA*
+- [ ] 🔨 **M3** — Kelola menu (+resep, HPP) & Kelola bahan — *@chyntyasriulina*
+- [x] **M4** — Catat pengeluaran (tambah stok bila beli bahan)
+- [x] **M5** — Dashboard (agregasi + grafik + menu terlaris)
+- [x] **M6** — Riwayat transaksi
 - [ ] **M7** — Laporan + Export CSV/XLSX
 - [ ] **M8** — Onboarding + Splash
 - [ ] **M9** — Cetak struk thermal ESC/POS
