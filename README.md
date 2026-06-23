@@ -99,12 +99,12 @@ Yang **sudah jadi** di scaffold ini:
 
 ## 🗺️ Milestone (lihat PRD §9 — tiap item = GitHub Issue)
 
-**Progres: 6 / 11 selesai** ✅ · 2 sedang dikerjakan 🔨
+**Progres: 7 / 11 selesai** ✅ · 1 sedang dikerjakan 🔨
 
 - [x] **M0** — Setup project, dependency, tema, struktur, bottom nav
 - [x] **M1** — Data layer (entity + DAO + DB + seed + repository)
 - [ ] 🔨 **M2** — Penjualan → Pembayaran → Struk — *@GibranAA*
-- [ ] 🔨 **M3** — Kelola menu (+resep, HPP) & Kelola bahan — *@chyntyasriulina*
+- [x] **M3** — Kelola menu (+resep, HPP) & Kelola bahan
 - [x] **M4** — Catat pengeluaran (tambah stok bila beli bahan)
 - [x] **M5** — Dashboard (agregasi + grafik + menu terlaris)
 - [x] **M6** — Riwayat transaksi
