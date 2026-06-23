@@ -7,6 +7,7 @@ import androidx.room.Insert;
 import androidx.room.Query;
 
 import com.tamzhakopi.kasir.data.local.entity.MenuBahan;
+import com.tamzhakopi.kasir.data.local.entity.ResepDetail;
 
 import java.util.List;
 
@@ -27,6 +28,16 @@ public interface MenuBahanDao {
 
     @Query("SELECT * FROM menu_bahan WHERE menuId = :menuId")
     LiveData<List<MenuBahan>> getResepByMenu(long menuId);
+
+    @Query("SELECT mb.id, mb.menuId, mb.bahanId, mb.takaran, b.nama as namaBahan, b.satuan as satuanBahan, b.hargaBeli as hargaBeliBahan " +
+           "FROM menu_bahan mb JOIN bahan b ON mb.bahanId = b.id " +
+           "WHERE mb.menuId = :menuId")
+    LiveData<List<ResepDetail>> getResepDetailByMenu(long menuId);
+
+    @Query("SELECT mb.id, mb.menuId, mb.bahanId, mb.takaran, b.nama as namaBahan, b.satuan as satuanBahan, b.hargaBeli as hargaBeliBahan " +
+           "FROM menu_bahan mb JOIN bahan b ON mb.bahanId = b.id " +
+           "WHERE mb.menuId = :menuId")
+    List<ResepDetail> getResepDetailByMenuSync(long menuId);
 
     /**
      * HPP / modal per menu = Σ (takaran × Bahan.hargaBeli). Lihat PRD §5 poin 4.

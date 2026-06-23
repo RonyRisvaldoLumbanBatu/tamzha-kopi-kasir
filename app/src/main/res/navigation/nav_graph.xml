@@ -74,7 +74,22 @@
         android:id="@+id/kelolaMenuFragment"
         android:name="com.tamzhakopi.kasir.ui.kelola.menu.KelolaMenuFragment"
         android:label="@string/title_kelola_menu"
-        tools:layout="@layout/fragment_kelola_menu" />
+        tools:layout="@layout/fragment_kelola_menu">
+        <action
+            android:id="@+id/action_kelolaMenu_to_tambahMenu"
+            app:destination="@id/tambahMenuFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tambahMenuFragment"
+        android:name="com.tamzhakopi.kasir.ui.kelola.menu.TambahMenuFragment"
+        android:label="Tambah Menu"
+        tools:layout="@layout/fragment_tambah_menu">
+        <argument
+            android:name="menuId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
 
     <fragment
         android:id="@+id/kelolaBahanFragment"
