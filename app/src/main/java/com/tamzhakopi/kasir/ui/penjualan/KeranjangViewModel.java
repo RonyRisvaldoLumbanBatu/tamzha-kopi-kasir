@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.tamzhakopi.kasir.data.local.entity.ItemTransaksi;
 import com.tamzhakopi.kasir.data.local.entity.Menu;
+import com.tamzhakopi.kasir.util.KasirCalc;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,13 +71,7 @@ public class KeranjangViewModel extends ViewModel {
     }
 
     public int getTotal() {
-        List<ItemTransaksi> current = keranjang.getValue();
-        if (current == null) return 0;
-        int total = 0;
-        for (ItemTransaksi item : current) {
-            total += item.subtotal;
-        }
-        return total;
+        return KasirCalc.total(keranjang.getValue());
     }
 
     public int getItemCount() {

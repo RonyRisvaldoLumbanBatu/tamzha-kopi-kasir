@@ -2,11 +2,15 @@
 <resources>
     <string name="app_name">Tamzha Kopi Kasir</string>
 
-    <!-- Bottom navigation -->
-    <string name="nav_dashboard">Dashboard</string>
-    <string name="nav_penjualan">Penjualan</string>
+    <!-- Bottom navigation (label sesuai Figma) -->
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_penjualan">Jualan</string>
     <string name="nav_riwayat">Riwayat</string>
     <string name="nav_kelola">Kelola</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Aplikasi Kasir &amp; Laporan</string>
+    <string name="splash_memuat">Memuat…</string>
 
     <!-- Judul layar -->
     <string name="title_dashboard">Dashboard</string>

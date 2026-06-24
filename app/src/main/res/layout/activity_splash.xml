@@ -22,10 +22,26 @@
         android:textSize="22sp"
         android:textStyle="bold" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:text="@string/splash_tagline"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_body" />
+
     <ProgressBar
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/spacing_lg"
         android:indeterminateTint="@color/white" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:text="@string/splash_memuat"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_caption" />
 
 </LinearLayout>

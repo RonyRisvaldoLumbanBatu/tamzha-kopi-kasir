@@ -19,6 +19,8 @@ public final class PrinterEscPos {
     private PrinterEscPos() { }
 
     public static final String NAMA_TOKO = "TAMZHA KOPI";
+    /** Alamat toko di struk. TODO: ganti dengan alamat asli Tamzha Kopi. */
+    public static final String ALAMAT = "Jl. Merdeka No. 12";
 
     /**
      * Susun teks struk siap cetak (format ESC/POS DantSu memakai tag seperti
@@ -31,6 +33,7 @@ public final class PrinterEscPos {
     public static String susunStruk(Transaksi transaksi, List<ItemTransaksi> items) {
         StringBuilder sb = new StringBuilder();
         sb.append("[C]<b>").append(NAMA_TOKO).append("</b>\n");
+        sb.append("[C]").append(ALAMAT).append('\n');
         sb.append("[C]").append(DateUtil.formatTanggalJam(transaksi.tanggal)).append('\n');
         sb.append("[L]\n");
         for (ItemTransaksi item : items) {
