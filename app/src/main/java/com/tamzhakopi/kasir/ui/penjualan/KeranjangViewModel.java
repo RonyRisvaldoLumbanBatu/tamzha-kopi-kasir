@@ -23,7 +23,7 @@ public class KeranjangViewModel extends ViewModel {
     }
 
     public void tambahItem(Menu menu) {
-        List<ItemTransaksi> current = new ArrayList<>(keranjang.getValue() != null ? keranjang.getValue() : new ArrayList<>());
+        List<ItemTransaksi> current = cloneCurrentList();
         boolean found = false;
         for (ItemTransaksi item : current) {
             if (item.menuId == menu.id) {
@@ -34,7 +34,6 @@ public class KeranjangViewModel extends ViewModel {
             }
         }
         if (!found) {
-            // transaksiId is 0 initially, will be updated during DB transaction insert
             ItemTransaksi newItem = new ItemTransaksi(0, menu.id, menu.nama, menu.hargaJual, 1);
             current.add(newItem);
         }
@@ -42,7 +41,7 @@ public class KeranjangViewModel extends ViewModel {
     }
 
     public void kurangiItem(Menu menu) {
-        List<ItemTransaksi> current = new ArrayList<>(keranjang.getValue() != null ? keranjang.getValue() : new ArrayList<>());
+        List<ItemTransaksi> current = cloneCurrentList();
         for (int i = 0; i < current.size(); i++) {
             ItemTransaksi item = current.get(i);
             if (item.menuId == menu.id) {
@@ -59,7 +58,7 @@ public class KeranjangViewModel extends ViewModel {
     }
 
     public void hapusItem(Menu menu) {
-        List<ItemTransaksi> current = new ArrayList<>(keranjang.getValue() != null ? keranjang.getValue() : new ArrayList<>());
+        List<ItemTransaksi> current = cloneCurrentList();
         for (int i = 0; i < current.size(); i++) {
             ItemTransaksi item = current.get(i);
             if (item.menuId == menu.id) {
@@ -68,6 +67,48 @@ public class KeranjangViewModel extends ViewModel {
             }
         }
         keranjang.setValue(current);
+    }
+
+    public void tambahQty(long menuId) {
+        List<ItemTransaksi> current = cloneCurrentList();
+        for (ItemTransaksi item : current) {
+            if (item.menuId == menuId) {
+                item.qty++;
+                item.subtotal = item.hargaSatuan * item.qty;
+                break;
+            }
+        }
+        keranjang.setValue(current);
+    }
+
+    public void kurangiQty(long menuId) {
+        List<ItemTransaksi> current = cloneCurrentList();
+        for (int i = 0; i < current.size(); i++) {
+            ItemTransaksi item = current.get(i);
+            if (item.menuId == menuId) {
+                item.qty--;
+                if (item.qty <= 0) {
+                    current.remove(i);
+                } else {
+                    item.subtotal = item.hargaSatuan * item.qty;
+                }
+                break;
+            }
+        }
+        keranjang.setValue(current);
+    }
+
+    private List<ItemTransaksi> cloneCurrentList() {
+        List<ItemTransaksi> current = new ArrayList<>();
+        List<ItemTransaksi> original = keranjang.getValue();
+        if (original != null) {
+            for (ItemTransaksi item : original) {
+                ItemTransaksi clone = new ItemTransaksi(item.transaksiId, item.menuId, item.namaMenu, item.hargaSatuan, item.qty);
+                clone.id = item.id;
+                current.add(clone);
+            }
+        }
+        return current;
     }
 
     public int getTotal() {

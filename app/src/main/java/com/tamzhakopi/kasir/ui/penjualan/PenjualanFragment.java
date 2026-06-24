@@ -66,6 +66,13 @@ public class PenjualanFragment extends Fragment {
         tvItemCount = view.findViewById(R.id.tv_item_count);
         tvTotalPrice = view.findViewById(R.id.tv_total_price);
 
+        View layoutSummary = view.findViewById(R.id.layout_summary);
+        layoutSummary.setOnClickListener(v -> {
+            if (keranjangViewModel.getKeranjang().getValue() != null && !keranjangViewModel.getKeranjang().getValue().isEmpty()) {
+                new KeranjangBottomSheet().show(getParentFragmentManager(), KeranjangBottomSheet.TAG);
+            }
+        });
+
         View btnBayar = view.findViewById(R.id.btn_bayar);
         btnBayar.setOnClickListener(v -> {
             if (keranjangViewModel.getKeranjang().getValue() != null && !keranjangViewModel.getKeranjang().getValue().isEmpty()) {
