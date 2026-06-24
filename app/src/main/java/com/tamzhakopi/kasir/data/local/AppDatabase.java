@@ -50,10 +50,13 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract PengeluaranDao pengeluaranDao();
 
     private static final String DB_NAME = "tamzha_kopi.db";
-    public static final int JUMLAH_THREAD = 4;
-    /** Executor untuk operasi DB di latar belakang (Room melarang akses di main thread). */
+    /**
+     * Executor tunggal untuk operasi DB di latar belakang (Room melarang akses di main thread).
+     * Single-thread = operasi tulis berurutan, jadi mis. simpan transaksi pasti selesai sebelum
+     * Struk membaca transaksi terakhir (menghindari race condition).
+     */
     public static final ExecutorService databaseWriteExecutor =
-            Executors.newFixedThreadPool(JUMLAH_THREAD);
+            Executors.newSingleThreadExecutor();
 
     private static volatile AppDatabase INSTANCE;
 
