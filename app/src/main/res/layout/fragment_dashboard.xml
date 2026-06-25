@@ -22,21 +22,35 @@
 
             <ImageView
                 android:id="@+id/img_logo"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:adjustViewBounds="true"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:contentDescription="@string/app_name"
-                android:scaleType="fitStart"
-                android:src="@drawable/logo_tamzha" />
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_bean" />
 
-            <TextView
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:text="Ringkasan penjualan"
-                android:textColor="@color/tamzha_text_secondary"
-                android:textSize="12sp" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tamzha Kopi"
+                    android:textColor="@color/tamzha_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="Ringkasan penjualan"
+                    android:textColor="@color/tamzha_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_export"
