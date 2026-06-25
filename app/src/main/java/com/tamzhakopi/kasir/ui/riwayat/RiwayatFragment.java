@@ -60,6 +60,10 @@ public class RiwayatFragment extends Fragment {
     private void updateUI(List<TransaksiWithCount> transactions) {
         adapter.submitList(transactions);
 
+        boolean kosong = transactions.isEmpty();
+        binding.rvRiwayat.setVisibility(kosong ? View.GONE : View.VISIBLE);
+        binding.tvEmpty.setVisibility(kosong ? View.VISIBLE : View.GONE);
+
         // Update Ringkasan (PRD §5 poin 7)
         int totalHariIni = 0;
         for (TransaksiWithCount t : transactions) {

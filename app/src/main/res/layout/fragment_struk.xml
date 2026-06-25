@@ -115,23 +115,41 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Actions -->
+        <!-- Selesai = aksi utama (cetak struk OPSIONAL) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_selesai"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Selesai"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/tamzha_red"
+            android:textColor="@color/white"
+            app:cornerRadius="12dp"
+            android:layout_marginBottom="@dimen/spacing_sm"/>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_cetak"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/aksi_cetak"
-            app:backgroundTint="@color/tamzha_red"
-            android:textColor="@color/white"
+            android:textAllCaps="false"
+            app:strokeColor="@color/tamzha_red"
+            android:textColor="@color/tamzha_red"
+            app:icon="@drawable/ic_print"
+            app:iconTint="@color/tamzha_red"
             android:layout_marginBottom="@dimen/spacing_sm"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_bagikan"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/aksi_bagikan"
-            app:strokeColor="@color/tamzha_red"
-            android:textColor="@color/tamzha_red"
+            android:textAllCaps="false"
+            android:textColor="@color/tamzha_text_secondary"
             android:layout_marginBottom="@dimen/spacing_md"/>
 
     </LinearLayout>

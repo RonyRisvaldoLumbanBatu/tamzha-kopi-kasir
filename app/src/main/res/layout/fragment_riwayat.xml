@@ -89,4 +89,16 @@
         android:layout_weight="1"
         android:scrollbars="vertical" />
 
+    <TextView
+        android:id="@+id/tv_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:padding="@dimen/spacing_lg"
+        android:text="Belum ada transaksi hari ini"
+        android:textColor="@color/tamzha_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
 </LinearLayout>

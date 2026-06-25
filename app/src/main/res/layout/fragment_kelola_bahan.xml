@@ -78,4 +78,16 @@
         android:layout_weight="1"
         tools:listitem="@layout/item_bahan" />
 
+    <TextView
+        android:id="@+id/tv_empty_bahan"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:padding="@dimen/spacing_lg"
+        android:text="Belum ada bahan.\nTambah dengan tombol + di pojok kanan atas."
+        android:textColor="@color/tamzha_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
 </LinearLayout>

@@ -57,8 +57,12 @@ public class KelolaBahanFragment extends Fragment {
         rvBahan.setAdapter(adapter);
 
         // Load data
+        TextView tvEmpty = view.findViewById(R.id.tv_empty_bahan);
         repository.getBahan().observe(getViewLifecycleOwner(), list -> {
             adapter.setList(list);
+            boolean kosong = list == null || list.isEmpty();
+            rvBahan.setVisibility(kosong ? View.GONE : View.VISIBLE);
+            tvEmpty.setVisibility(kosong ? View.VISIBLE : View.GONE);
         });
 
         // Setup Pencarian

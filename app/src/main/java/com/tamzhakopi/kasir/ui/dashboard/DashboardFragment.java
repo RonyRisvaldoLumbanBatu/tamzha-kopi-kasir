@@ -156,7 +156,7 @@ public class DashboardFragment extends Fragment {
         }
 
         BarDataSet dataSet = new BarDataSet(entries, "Penjualan");
-        dataSet.setColor(Color.parseColor("#E2E2E0"));
+        dataSet.setColor(Color.parseColor("#D81E26")); // merah brand
         dataSet.setDrawValues(false);
 
         BarData barData = new BarData(dataSet);
