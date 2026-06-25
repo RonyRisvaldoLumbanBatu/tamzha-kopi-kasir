@@ -116,7 +116,8 @@
                     android:id="@+id/input_bahan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:textColor="@color/tamzha_text" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
@@ -153,7 +154,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/hint_keterangan"
-                    android:inputType="textCapSentences" />
+                    android:inputType="textCapSentences"
+                    android:textColor="@color/tamzha_text" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
@@ -195,7 +197,8 @@
                         android:id="@+id/input_jumlah"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="numberDecimal" />
+                        android:inputType="numberDecimal"
+                        android:textColor="@color/tamzha_text" />
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
@@ -223,13 +226,15 @@
                     app:boxCornerRadiusTopEnd="@dimen/card_radius"
                     app:boxCornerRadiusTopStart="@dimen/card_radius"
                     app:boxStrokeColor="@color/tamzha_line"
-                    app:prefixText="Rp ">
+                    app:prefixText="Rp "
+                    app:prefixTextColor="@color/tamzha_text">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_biaya"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="phone" />
+                        android:inputType="phone"
+                        android:textColor="@color/tamzha_text" />
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
         </LinearLayout>
@@ -264,7 +269,8 @@
                 android:layout_height="wrap_content"
                 android:cursorVisible="false"
                 android:focusable="false"
-                android:inputType="none" />
+                android:inputType="none"
+                android:textColor="@color/tamzha_text" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- ===== Info: stok bahan akan bertambah ===== -->

@@ -140,12 +140,23 @@ public class LaporanFragment extends Fragment {
             if (nameOfPeriode == null) nameOfPeriode = "Laporan";
             String rawFileName = "Laporan_Keuangan_" + nameOfPeriode.replace(" ", "_") + "_" + System.currentTimeMillis() + ".xlsx";
             
+            File file;
             try {
-                File file = ExcelExporter.exportXlsx(requireContext(), rawFileName, ExcelExporter.HEADER_LAPORAN, rows);
-                shareFile(file);
+                file = ExcelExporter.exportXlsx(requireContext(), rawFileName, ExcelExporter.HEADER_LAPORAN, rows);
             } catch (Throwable t) {
-                Toast.makeText(requireContext(), "Gagal export: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                // Library .xlsx (POI) bisa gagal di sebagian perangkat. Fallback ke CSV
+                // yang ringan & pasti berhasil — tetap bisa dibuka di Excel/Spreadsheet.
+                try {
+                    String csvName = rawFileName.replace(".xlsx", ".csv");
+                    file = ExcelExporter.exportCsv(requireContext(), csvName, ExcelExporter.HEADER_LAPORAN, rows);
+                    Toast.makeText(requireContext(),
+                            "Diexport sebagai CSV (bisa dibuka di Excel)", Toast.LENGTH_SHORT).show();
+                } catch (Throwable t2) {
+                    Toast.makeText(requireContext(), "Gagal export: " + t2.getMessage(), Toast.LENGTH_LONG).show();
+                    return;
+                }
             }
+            shareFile(file);
         });
     }
 
@@ -157,8 +168,12 @@ public class LaporanFragment extends Fragment {
                     file
             );
 
+            String mime = file.getName().endsWith(".csv")
+                    ? "text/csv"
+                    : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
             Intent intent = new Intent(Intent.ACTION_SEND);
-            intent.setType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            intent.setType(mime);
             intent.putExtra(Intent.EXTRA_STREAM, uri);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(intent, "Bagikan Laporan"));

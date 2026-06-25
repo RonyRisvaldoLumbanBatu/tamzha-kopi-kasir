@@ -1,20 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Tema utama aplikasi (Material 3) -->
-    <style name="Theme.TamzhaKopi" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Tema utama aplikasi (Material 3, dikunci mode terang) -->
+    <style name="Theme.TamzhaKopi" parent="Theme.Material3.Light.NoActionBar">
         <!-- Warna brand -->
         <item name="colorPrimary">@color/tamzha_red</item>
         <item name="colorPrimaryContainer">@color/tamzha_red_tint</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/tamzha_red</item>
+        <item name="colorSecondaryContainer">@color/tamzha_red_tint</item>
+        <item name="colorOnSecondaryContainer">@color/tamzha_red</item>
         <item name="android:colorBackground">@color/tamzha_surface</item>
         <item name="colorSurface">@color/white</item>
         <item name="colorOnSurface">@color/tamzha_text</item>
 
+        <!-- Teks input selalu hitam pekat (cegah tampil abu) -->
+        <item name="android:textColorPrimary">@color/tamzha_text</item>
+        <item name="android:editTextColor">@color/tamzha_text</item>
+        <item name="android:textColorHint">@color/tamzha_text_secondary</item>
+
         <!-- Status bar -->
         <item name="android:statusBarColor">@color/tamzha_red</item>
         <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Pill penanda item aktif di bottom-nav: merah-muda lembut (bukan navy gelap) -->
+    <style name="Widget.TamzhaKopi.BottomNav.ActiveIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/tamzha_red_tint</item>
     </style>
 
     <!-- Tema splash sederhana -->
