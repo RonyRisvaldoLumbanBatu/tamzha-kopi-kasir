@@ -88,6 +88,11 @@ public class StrukFragment extends Fragment {
         // Setup Print & Share Buttons
         binding.btnCetak.setOnClickListener(v -> printStruk());
         binding.btnBagikan.setOnClickListener(v -> shareStrukText());
+
+        // Selesai (cetak struk opsional) -> kembali ke layar Penjualan
+        binding.btnSelesai.setOnClickListener(v ->
+                androidx.navigation.Navigation.findNavController(v)
+                        .popBackStack(com.tamzhakopi.kasir.R.id.penjualanFragment, false));
     }
 
     private void loadTransaksiData() {

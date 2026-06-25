@@ -146,6 +146,7 @@ public class PembayaranFragment extends Fragment {
                 }
             }
             repository.simpanTransaksi(transaksi, items);
+            keranjangViewModel.kosongkan(); // keranjang dikosongkan setelah transaksi tersimpan
 
             // Pass to Struk screen
             Bundle args = new Bundle();

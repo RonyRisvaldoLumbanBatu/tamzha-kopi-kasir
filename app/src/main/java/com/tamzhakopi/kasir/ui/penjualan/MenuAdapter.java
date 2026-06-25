@@ -1,9 +1,9 @@
 package com.tamzhakopi.kasir.ui.penjualan;
 
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.button.MaterialButton;
 import com.tamzhakopi.kasir.R;
 import com.tamzhakopi.kasir.data.local.entity.Menu;
 import com.tamzhakopi.kasir.util.CurrencyUtil;
@@ -21,14 +21,16 @@ import java.util.Map;
 
 public class MenuAdapter extends ListAdapter<Menu, MenuAdapter.MenuViewHolder> {
 
-    private final OnMenuClickListener listener;
+    private final OnQtyChangeListener listener;
     private final Map<Long, Integer> cart = new HashMap<>();
 
-    public interface OnMenuClickListener {
-        void onMenuClick(Menu menu);
+    /** Callback saat user menambah / mengurangi jumlah suatu menu. */
+    public interface OnQtyChangeListener {
+        void onTambah(Menu menu);
+        void onKurang(Menu menu);
     }
 
-    protected MenuAdapter(OnMenuClickListener listener) {
+    protected MenuAdapter(OnQtyChangeListener listener) {
         super(DIFF_CALLBACK);
         this.listener = listener;
     }
@@ -50,40 +52,46 @@ public class MenuAdapter extends ListAdapter<Menu, MenuAdapter.MenuViewHolder> {
     @Override
     public void onBindViewHolder(@NonNull MenuViewHolder holder, int position) {
         Menu menu = getItem(position);
-        holder.bind(menu, cart.containsKey(menu.id), listener);
+        int qty = cart.containsKey(menu.id) ? cart.get(menu.id) : 0;
+        holder.bind(menu, qty, listener);
     }
 
     static class MenuViewHolder extends RecyclerView.ViewHolder {
-        private final MaterialCardView cardView;
-        private final MaterialCardView imageContainer;
         private final TextView tvName;
         private final TextView tvPrice;
+        private final TextView tvQty;
+        private final MaterialButton btnTambah;
+        private final View layoutStepper;
+        private final ImageButton btnMinus;
+        private final ImageButton btnPlus;
 
         public MenuViewHolder(@NonNull View itemView) {
             super(itemView);
-            cardView = (MaterialCardView) itemView;
-            imageContainer = itemView.findViewById(R.id.card_image_container);
             tvName = itemView.findViewById(R.id.tv_menu_name);
             tvPrice = itemView.findViewById(R.id.tv_menu_price);
+            tvQty = itemView.findViewById(R.id.tv_qty);
+            btnTambah = itemView.findViewById(R.id.btn_tambah);
+            layoutStepper = itemView.findViewById(R.id.layout_stepper);
+            btnMinus = itemView.findViewById(R.id.btn_minus);
+            btnPlus = itemView.findViewById(R.id.btn_plus);
         }
 
-        public void bind(Menu menu, boolean isSelected, OnMenuClickListener listener) {
+        public void bind(Menu menu, int qty, OnQtyChangeListener listener) {
             tvName.setText(menu.nama);
             tvPrice.setText(CurrencyUtil.format(menu.hargaJual));
 
-            if (isSelected) {
-                // Blue border as seen in design for selected items
-                cardView.setStrokeColor(Color.parseColor("#3195E1"));
-                cardView.setStrokeWidth(4); // Match the bold look in screenshot
-                imageContainer.setStrokeColor(Color.parseColor("#3195E1"));
-                imageContainer.setStrokeWidth(4);
+            if (qty <= 0) {
+                btnTambah.setVisibility(View.VISIBLE);
+                layoutStepper.setVisibility(View.GONE);
             } else {
-                cardView.setStrokeColor(Color.parseColor("#F0F0F0"));
-                cardView.setStrokeWidth(2);
-                imageContainer.setStrokeWidth(0);
+                btnTambah.setVisibility(View.GONE);
+                layoutStepper.setVisibility(View.VISIBLE);
+                tvQty.setText(String.valueOf(qty));
             }
 
-            itemView.setOnClickListener(v -> listener.onMenuClick(menu));
+            btnTambah.setOnClickListener(v -> listener.onTambah(menu));
+            btnPlus.setOnClickListener(v -> listener.onTambah(menu));
+            btnMinus.setOnClickListener(v -> listener.onKurang(menu));
         }
     }
 

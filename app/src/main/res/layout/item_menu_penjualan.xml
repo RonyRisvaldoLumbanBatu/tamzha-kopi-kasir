@@ -2,60 +2,107 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_menu"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="16dp"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
-    app:strokeColor="#F0F0F0"
+    app:strokeColor="@color/tamzha_line"
     app:strokeWidth="1dp">
-
-    <!-- Note: To show the blue border like 'Kopi Susu', change app:strokeColor to #3195E1 and app:strokeWidth to 2dp -->
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="14dp">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_image_container"
-            android:layout_width="match_parent"
-            android:layout_height="90dp"
-            app:cardBackgroundColor="#F2F2F2"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
-
-            <!-- Note: To show the blue border on image container, change app:strokeColor to #3195E1 and app:strokeWidth to 2dp -->
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/iv_menu_placeholder"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@null"
-                android:scaleType="centerInside" />
-        </com.google.android.material.card.MaterialCardView>
+        <!-- Aksen kategori (pengganti gambar) -->
+        <View
+            android:id="@+id/view_accent"
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:background="@drawable/bg_accent_pill"
+            android:layout_marginBottom="12dp" />
 
         <TextView
             android:id="@+id/tv_menu_name"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="#1A1A1A"
-            android:textSize="16sp"
+            android:maxLines="2"
+            android:minHeight="40dp"
+            android:textColor="@color/tamzha_text"
+            android:textSize="15sp"
             android:textStyle="bold"
-            tools:text="Americano" />
+            tools:text="Gula Aren Full Arabica" />
 
         <TextView
             android:id="@+id/tv_menu_price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="#666666"
+            android:textColor="@color/tamzha_text_secondary"
             android:textSize="14sp"
             tools:text="Rp 8.000" />
+
+        <!-- Tombol Tambah (saat qty = 0) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_tambah"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:text="Tambah"
+            android:textAllCaps="false"
+            app:backgroundTint="@color/tamzha_red_tint"
+            app:icon="@drawable/ic_add"
+            app:iconGravity="textStart"
+            app:iconSize="18dp"
+            app:iconTint="@color/tamzha_red"
+            android:textColor="@color/tamzha_red"
+            app:cornerRadius="10dp" />
+
+        <!-- Stepper jumlah (saat qty > 0) -->
+        <LinearLayout
+            android:id="@+id/layout_stepper"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_stepper"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/btn_minus"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Kurangi"
+                android:src="@drawable/ic_minus"
+                app:tint="@color/tamzha_red" />
+
+            <TextView
+                android:id="@+id/tv_qty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textColor="@color/tamzha_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="2" />
+
+            <ImageButton
+                android:id="@+id/btn_plus"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tambah"
+                android:src="@drawable/ic_add"
+                app:tint="@color/tamzha_red" />
+        </LinearLayout>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

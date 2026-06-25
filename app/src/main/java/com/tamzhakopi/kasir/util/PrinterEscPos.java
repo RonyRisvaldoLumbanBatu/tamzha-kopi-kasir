@@ -19,8 +19,8 @@ public final class PrinterEscPos {
     private PrinterEscPos() { }
 
     public static final String NAMA_TOKO = "TAMZHA KOPI";
-    /** Alamat toko di struk. TODO: ganti dengan alamat asli Tamzha Kopi. */
-    public static final String ALAMAT = "Jl. Merdeka No. 12";
+    /** Alamat toko di struk. */
+    public static final String ALAMAT = "Jl. Snakma Perumahan Griya Mutiara 1 Blok aa16 bg";
 
     /**
      * Susun teks struk siap cetak (format ESC/POS DantSu memakai tag seperti

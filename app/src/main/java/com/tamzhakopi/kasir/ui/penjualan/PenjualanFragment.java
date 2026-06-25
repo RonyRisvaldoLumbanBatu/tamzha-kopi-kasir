@@ -83,20 +83,15 @@ public class PenjualanFragment extends Fragment {
 
     private void setupRecyclerView(View view) {
         RecyclerView rvMenu = view.findViewById(R.id.rv_menu);
-        adapter = new MenuAdapter(menu -> {
-            boolean inCart = false;
-            if (keranjangViewModel.getKeranjang().getValue() != null) {
-                for (ItemTransaksi item : keranjangViewModel.getKeranjang().getValue()) {
-                    if (item.menuId == menu.id) {
-                        inCart = true;
-                        break;
-                    }
-                }
-            }
-            if (inCart) {
-                keranjangViewModel.hapusItem(menu);
-            } else {
+        adapter = new MenuAdapter(new MenuAdapter.OnQtyChangeListener() {
+            @Override
+            public void onTambah(Menu menu) {
                 keranjangViewModel.tambahItem(menu);
+            }
+
+            @Override
+            public void onKurang(Menu menu) {
+                keranjangViewModel.kurangiItem(menu);
             }
         });
         rvMenu.setAdapter(adapter);
