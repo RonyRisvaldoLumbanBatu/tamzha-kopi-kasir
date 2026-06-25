@@ -98,11 +98,13 @@
                 android:layout_height="wrap_content"
                 android:checked="true"
                 android:text="@string/cat_semua"
-                app:chipBackgroundColor="@color/tamzha_red_tint"
+                android:textColor="@color/chip_category_text"
+                android:textSize="14sp"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/chip_category_bg"
                 app:chipCornerRadius="12dp"
-                app:chipStrokeWidth="0dp"
-                android:textColor="@color/tamzha_red"
-                android:textSize="14sp" />
+                app:chipStrokeColor="@color/chip_category_stroke"
+                app:chipStrokeWidth="1dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_coffee"
@@ -111,12 +113,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/cat_coffee"
-                app:chipBackgroundColor="@color/white"
+                android:textColor="@color/chip_category_text"
+                android:textSize="14sp"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/chip_category_bg"
                 app:chipCornerRadius="12dp"
-                app:chipStrokeColor="#EEEEEE"
-                app:chipStrokeWidth="1dp"
-                android:textColor="#666666"
-                android:textSize="14sp" />
+                app:chipStrokeColor="@color/chip_category_stroke"
+                app:chipStrokeWidth="1dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_non_coffee"
@@ -125,12 +128,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/cat_non_coffee"
-                app:chipBackgroundColor="@color/white"
+                android:textColor="@color/chip_category_text"
+                android:textSize="14sp"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/chip_category_bg"
                 app:chipCornerRadius="12dp"
-                app:chipStrokeColor="#EEEEEE"
-                app:chipStrokeWidth="1dp"
-                android:textColor="#666666"
-                android:textSize="14sp" />
+                app:chipStrokeColor="@color/chip_category_stroke"
+                app:chipStrokeWidth="1dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_tea"
@@ -139,12 +143,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/cat_tea"
-                app:chipBackgroundColor="@color/white"
+                android:textColor="@color/chip_category_text"
+                android:textSize="14sp"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/chip_category_bg"
                 app:chipCornerRadius="12dp"
-                app:chipStrokeColor="#EEEEEE"
-                app:chipStrokeWidth="1dp"
-                android:textColor="#666666"
-                android:textSize="14sp" />
+                app:chipStrokeColor="@color/chip_category_stroke"
+                app:chipStrokeWidth="1dp" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
