@@ -173,6 +173,7 @@ public class DashboardFragment extends Fragment {
         if (barChart == null) return;
 
         barChart.getDescription().setEnabled(false);
+        barChart.setNoDataTextColor(Color.parseColor("#6B6B6B"));
         barChart.getLegend().setEnabled(false);
         barChart.getAxisRight().setEnabled(false);
         barChart.getAxisLeft().setEnabled(false);

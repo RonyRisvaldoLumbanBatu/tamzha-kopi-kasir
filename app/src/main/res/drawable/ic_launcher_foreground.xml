@@ -2,4 +2,4 @@
 <!-- Logo asli Tamzha Kopi, diberi inset agar pas di safe-zone adaptive icon. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/logo_tamzha"
-    android:inset="18%" />
+    android:inset="10%" />

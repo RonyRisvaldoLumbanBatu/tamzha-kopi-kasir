@@ -13,52 +13,36 @@
         android:padding="@dimen/spacing_md">
 
         <!-- Header -->
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/card_logo"
-                android:layout_width="80dp"
-                android:layout_height="40dp"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/logo_tamzha" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <LinearLayout
+            <ImageView
+                android:id="@+id/img_logo"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="12dp"
-                android:layout_toEndOf="@id/card_logo"
-                android:orientation="vertical">
+                android:layout_height="48dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitStart"
+                android:src="@drawable/logo_tamzha" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ringkasan penjualan"
-                    android:textColor="@color/tamzha_text_secondary"
-                    android:textSize="12sp" />
-            </LinearLayout>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Ringkasan penjualan"
+                android:textColor="@color/tamzha_text_secondary"
+                android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_export"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
                 android:insetLeft="0dp"
                 android:insetTop="0dp"
                 android:insetRight="0dp"
@@ -71,7 +55,7 @@
                 app:iconSize="18dp"
                 app:iconTint="@color/tamzha_red"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Small" />
-        </RelativeLayout>
+        </LinearLayout>
 
         <!-- Filter Toggle -->
         <com.google.android.material.button.MaterialButtonToggleGroup

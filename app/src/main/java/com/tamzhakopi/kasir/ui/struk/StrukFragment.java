@@ -22,10 +22,13 @@ import androidx.fragment.app.Fragment;
 import com.dantsu.escposprinter.EscPosPrinter;
 import com.dantsu.escposprinter.connection.bluetooth.BluetoothConnection;
 import com.dantsu.escposprinter.connection.bluetooth.BluetoothPrintersConnections;
+import com.tamzhakopi.kasir.R;
 import com.tamzhakopi.kasir.data.local.AppDatabase;
 import com.tamzhakopi.kasir.data.local.entity.ItemTransaksi;
 import com.tamzhakopi.kasir.data.local.entity.Transaksi;
 import com.tamzhakopi.kasir.databinding.FragmentStrukBinding;
+import com.tamzhakopi.kasir.util.CurrencyUtil;
+import com.tamzhakopi.kasir.util.DateUtil;
 import com.tamzhakopi.kasir.util.PrinterEscPos;
 
 import java.util.ArrayList;
@@ -93,6 +96,10 @@ public class StrukFragment extends Fragment {
         binding.btnSelesai.setOnClickListener(v ->
                 androidx.navigation.Navigation.findNavController(v)
                         .popBackStack(com.tamzhakopi.kasir.R.id.penjualanFragment, false));
+
+        // Tombol kembali di header
+        binding.btnBack.setOnClickListener(v ->
+                androidx.navigation.Navigation.findNavController(v).navigateUp());
     }
 
     private void loadTransaksiData() {
@@ -133,12 +140,27 @@ public class StrukFragment extends Fragment {
 
     private void displayStrukPreview() {
         if (loadedTransaksi == null || loadedItems == null) {
-            binding.tvStrukPreview.setText("Data transaksi tidak tersedia.");
             return;
         }
-        String escPosText = PrinterEscPos.susunStruk(loadedTransaksi, loadedItems);
-        String previewText = PrinterEscPos.formatUntukPreview(escPosText);
-        binding.tvStrukPreview.setText(previewText);
+
+        binding.tvStrukAlamat.setText(PrinterEscPos.ALAMAT);
+        binding.tvStrukDatetime.setText(DateUtil.formatTanggalJam(loadedTransaksi.tanggal));
+
+        // Daftar item: "qty x nama" di kiri, subtotal di kanan.
+        binding.containerItems.removeAllViews();
+        for (ItemTransaksi item : loadedItems) {
+            View row = getLayoutInflater().inflate(
+                    R.layout.item_struk_baris, binding.containerItems, false);
+            android.widget.TextView nama = row.findViewById(R.id.tv_item_nama);
+            android.widget.TextView harga = row.findViewById(R.id.tv_item_harga);
+            nama.setText(item.qty + "x " + item.namaMenu);
+            harga.setText(CurrencyUtil.format(item.subtotal));
+            binding.containerItems.addView(row);
+        }
+
+        binding.tvStrukTotal.setText(CurrencyUtil.format(loadedTransaksi.total));
+        binding.tvStrukTunai.setText(CurrencyUtil.format(loadedTransaksi.bayar));
+        binding.tvStrukKembalian.setText(CurrencyUtil.format(loadedTransaksi.kembalian));
     }
 
     private void checkBluetoothAndLoadPrinters() {

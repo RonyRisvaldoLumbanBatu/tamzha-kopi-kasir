@@ -130,8 +130,9 @@ public class LaporanFragment extends Fragment {
                 String tanggal = DateUtil.formatTanggal(item.tanggal);
                 String jenis = item.isMasuk ? "Masuk" : "Keluar";
                 String keterangan = item.nama;
-                String masuk = item.isMasuk ? CurrencyUtil.formatAngka(item.jumlah) : "0";
-                String keluar = !item.isMasuk ? CurrencyUtil.formatAngka(item.jumlah) : "0";
+                // Angka mentah agar di Excel jadi sel numerik (bisa dijumlah), bukan teks.
+                String masuk = item.isMasuk ? String.valueOf(item.jumlah) : "0";
+                String keluar = !item.isMasuk ? String.valueOf(item.jumlah) : "0";
                 rows.add(new String[]{tanggal, jenis, keterangan, masuk, keluar});
             }
 
