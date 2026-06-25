@@ -17,6 +17,7 @@ captures/
 # Keystore (jangan commit kunci asli)
 *.jks
 *.keystore
+keystore.properties
 
 # Files for the Dalvik VM
 *.dex
