@@ -82,8 +82,10 @@ public abstract class AppDatabase extends RoomDatabase {
         @Override
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
-            databaseWriteExecutor.execute(() ->
-                    INSTANCE.menuDao().insertAll(SeedData.menuTamzhaKopi()));
+            databaseWriteExecutor.execute(() -> {
+                INSTANCE.menuDao().insertAll(SeedData.menuTamzhaKopi());
+                INSTANCE.bahanDao().insertAll(SeedData.bahanTamzhaKopi());
+            });
         }
     };
 }

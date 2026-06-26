@@ -17,6 +17,9 @@ public interface BahanDao {
     @Insert
     long insert(Bahan bahan);
 
+    @Insert
+    void insertAll(List<Bahan> bahanList);
+
     @Update
     void update(Bahan bahan);
 
