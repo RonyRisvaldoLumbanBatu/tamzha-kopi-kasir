@@ -33,6 +33,10 @@ public interface BahanDao {
     @Query("UPDATE bahan SET stok = stok + :jumlah WHERE id = :bahanId")
     void tambahStok(long bahanId, double jumlah);
 
+    /** Kurangi stok bahan sesuai pemakaian resep saat penjualan; boleh minus agar tak memblokir jualan. */
+    @Query("UPDATE bahan SET stok = stok - :jumlah WHERE id = :bahanId")
+    void kurangiStok(long bahanId, double jumlah);
+
     /** Bahan yang stoknya di bawah ambang (penanda "Menipis"). */
     @Query("SELECT * FROM bahan WHERE stok <= :ambang ORDER BY stok")
     LiveData<List<Bahan>> getMenipis(double ambang);

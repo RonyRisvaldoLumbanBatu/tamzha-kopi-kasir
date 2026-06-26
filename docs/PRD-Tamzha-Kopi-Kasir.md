@@ -112,7 +112,7 @@ Enam entity utama.
 ## 5. Aturan Bisnis & Logika Kunci
 
 1. **Snapshot harga & nama** disimpan di `ItemTransaksi` saat transaksi dibuat. Laporan lama tidak berubah meski harga menu diubah kemudian.
-2. **Stok bahan manual (MVP):** menjual menu **tidak** mengurangi stok bahan otomatis.
+2. **Stok bahan otomatis berkurang saat penjualan:** tiap menu terjual mengurangi `Bahan.stok` sesuai resep (`Σ takaran × qty`), dalam satu DB-transaction bersama simpan transaksi. Stok boleh jadi negatif agar penjualan tidak terblokir.
 3. **Beli bahan menambah stok:** `Pengeluaran` ber-`jenis = BELI_BAHAN` dengan `bahanId` akan menambah `Bahan.stok += jumlahBahan` (lakukan dalam satu transaksi DB).
 4. **HPP / modal per menu** = Σ (`takaran` × `Bahan.hargaBeli`) atas semua baris resep menu tersebut.
 5. **Kembalian** = `bayar − total` (validasi `bayar ≥ total`).
@@ -236,7 +236,6 @@ Kerjakan berurutan; tiap milestone bisa jadi satu Issue di GitHub.
 ## 11. Di Luar Lingkup MVP
 
 - Metode pembayaran lain (QRIS, kartu, transfer)
-- Pengurangan stok bahan otomatis sesuai resep saat penjualan
 - Multi-pengguna / hak akses
 - Multi-cabang & sinkronisasi cloud
 - Login/keamanan PIN

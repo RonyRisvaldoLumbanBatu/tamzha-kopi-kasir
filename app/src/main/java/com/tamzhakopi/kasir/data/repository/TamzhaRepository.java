@@ -96,8 +96,9 @@ public class TamzhaRepository {
     // ===== Transaksi (PRD §5 poin 6) =====
 
     /**
-     * Simpan transaksi + semua item dalam SATU DB-transaction.
-     * Snapshot nama & harga sudah ada di tiap {@link ItemTransaksi}.
+     * Simpan transaksi + semua item dalam SATU DB-transaction, lalu kurangi stok bahan
+     * sesuai resep tiap menu (takaran × qty). Snapshot nama & harga ada di tiap
+     * {@link ItemTransaksi}; stok boleh jadi minus agar penjualan tidak terblokir.
      */
     public void simpanTransaksi(Transaksi transaksi, List<ItemTransaksi> items) {
         AppDatabase.databaseWriteExecutor.execute(() -> db.runInTransaction(() -> {
@@ -106,6 +107,12 @@ public class TamzhaRepository {
                 item.transaksiId = transaksiId;
             }
             itemTransaksiDao.insertAll(items);
+
+            for (ItemTransaksi item : items) {
+                for (ResepDetail resep : menuBahanDao.getResepDetailByMenuSync(item.menuId)) {
+                    bahanDao.kurangiStok(resep.bahanId, resep.takaran * item.qty);
+                }
+            }
         }));
     }
 
