@@ -4,10 +4,11 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.tamzhakopi.kasir.data.local.entity.TransaksiWithCount;
+import com.tamzhakopi.kasir.R;
 import com.tamzhakopi.kasir.databinding.ItemRiwayatBinding;
 import com.tamzhakopi.kasir.util.CurrencyUtil;
 
@@ -19,19 +20,19 @@ import java.util.Locale;
 
 public class RiwayatAdapter extends RecyclerView.Adapter<RiwayatAdapter.ViewHolder> {
 
-    private final List<TransaksiWithCount> items = new ArrayList<>();
+    private final List<RiwayatItem> items = new ArrayList<>();
     private final OnItemClickListener listener;
     private final SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", new Locale("id", "ID"));
 
     public interface OnItemClickListener {
-        void onItemClick(TransaksiWithCount transaksi);
+        void onItemClick(RiwayatItem item);
     }
 
     public RiwayatAdapter(OnItemClickListener listener) {
         this.listener = listener;
     }
 
-    public void submitList(List<TransaksiWithCount> newList) {
+    public void submitList(List<RiwayatItem> newList) {
         DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new DiffUtil.Callback() {
             @Override
             public int getOldListSize() {
@@ -45,17 +46,19 @@ public class RiwayatAdapter extends RecyclerView.Adapter<RiwayatAdapter.ViewHold
 
             @Override
             public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
-                return items.get(oldItemPosition).id == newList.get(newItemPosition).id;
+                RiwayatItem oldItem = items.get(oldItemPosition);
+                RiwayatItem newItem = newList.get(newItemPosition);
+                return oldItem.pengeluaran == newItem.pengeluaran && oldItem.id == newItem.id;
             }
 
             @Override
             public boolean areContentsTheSame(int oldItemPosition, int newItemPosition) {
-                TransaksiWithCount oldItem = items.get(oldItemPosition);
-                TransaksiWithCount newItem = newList.get(newItemPosition);
-                return oldItem.id == newItem.id
-                        && oldItem.tanggal == newItem.tanggal
-                        && oldItem.total == newItem.total
-                        && oldItem.totalItems == newItem.totalItems;
+                RiwayatItem oldItem = items.get(oldItemPosition);
+                RiwayatItem newItem = newList.get(newItemPosition);
+                return oldItem.tanggal == newItem.tanggal
+                        && oldItem.jumlah == newItem.jumlah
+                        && oldItem.judul.equals(newItem.judul)
+                        && oldItem.subjudul.equals(newItem.subjudul);
             }
         });
         items.clear();
@@ -89,16 +92,26 @@ public class RiwayatAdapter extends RecyclerView.Adapter<RiwayatAdapter.ViewHold
             this.binding = binding;
         }
 
-        void bind(TransaksiWithCount item) {
-            binding.tvWaktu.setText(timeFormat.format(new Date(item.tanggal)));
-            binding.tvJumlahItem.setText(item.totalItems + " item");
-            binding.tvTotal.setText(CurrencyUtil.format(item.total));
+        void bind(RiwayatItem item) {
+            binding.tvJudul.setText(item.judul);
+            binding.tvMeta.setText(timeFormat.format(new Date(item.tanggal)) + " · " + item.subjudul);
 
-            binding.getRoot().setOnClickListener(v -> {
-                if (listener != null) {
-                    listener.onItemClick(item);
-                }
-            });
+            int colorRes = item.pengeluaran ? R.color.tamzha_danger : R.color.tamzha_success;
+            String prefix = item.pengeluaran ? "− " : "+ ";
+            binding.tvJumlah.setTextColor(
+                    ContextCompat.getColor(binding.getRoot().getContext(), colorRes));
+            binding.tvJumlah.setText(prefix + CurrencyUtil.format(item.jumlah));
+
+            // Hanya penjualan yang punya detail struk; pengeluaran tidak bisa diketuk.
+            if (item.pengeluaran) {
+                binding.getRoot().setOnClickListener(null);
+                binding.getRoot().setClickable(false);
+            } else {
+                binding.getRoot().setClickable(true);
+                binding.getRoot().setOnClickListener(v -> {
+                    if (listener != null) listener.onItemClick(item);
+                });
+            }
         }
     }
 }

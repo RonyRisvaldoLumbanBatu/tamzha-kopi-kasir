@@ -12,7 +12,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.tamzhakopi.kasir.data.local.entity.TransaksiWithCount;
 import com.tamzhakopi.kasir.databinding.FragmentRiwayatBinding;
 import com.tamzhakopi.kasir.util.CurrencyUtil;
 import com.tamzhakopi.kasir.util.DateUtil;
@@ -54,9 +53,9 @@ public class RiwayatFragment extends Fragment {
     }
 
     private void setupRecyclerView() {
-        adapter = new RiwayatAdapter(transaksi -> {
+        adapter = new RiwayatAdapter(item -> {
             Bundle bundle = new Bundle();
-            bundle.putLong("transaksiId", transaksi.id);
+            bundle.putLong("transaksiId", item.id);
             androidx.navigation.Navigation.findNavController(requireView())
                     .navigate(R.id.action_riwayat_to_struk, bundle);
         });
@@ -95,22 +94,27 @@ public class RiwayatFragment extends Fragment {
         });
     }
 
-    private void updateUI(List<TransaksiWithCount> transactions) {
-        adapter.submitList(transactions);
+    private void updateUI(List<RiwayatItem> items) {
+        adapter.submitList(items);
 
-        boolean kosong = transactions.isEmpty();
+        boolean kosong = items.isEmpty();
         binding.rvRiwayat.setVisibility(kosong ? View.GONE : View.VISIBLE);
         binding.tvEmpty.setVisibility(kosong ? View.VISIBLE : View.GONE);
         binding.tvEmpty.setText("Belum ada transaksi " + periodeLabel.toLowerCase());
 
-        // Ringkasan total (PRD §5 poin 7).
-        int total = 0;
-        for (TransaksiWithCount t : transactions) {
-            total += t.total;
+        // Ringkasan masuk vs keluar untuk periode aktif (PRD §5 poin 7).
+        int masuk = 0;
+        int keluar = 0;
+        for (RiwayatItem item : items) {
+            if (item.pengeluaran) {
+                keluar += item.jumlah;
+            } else {
+                masuk += item.jumlah;
+            }
         }
-        binding.tvRingkasanLabel.setText(
-                "Total " + periodeLabel.toLowerCase() + " · " + transactions.size() + " transaksi");
-        binding.tvRingkasanTotal.setText(CurrencyUtil.format(total));
+        binding.tvRingkasanLabel.setText(periodeLabel + " · " + items.size() + " transaksi");
+        binding.tvMasuk.setText(CurrencyUtil.format(masuk));
+        binding.tvKeluar.setText(CurrencyUtil.format(keluar));
     }
 
     @Override
