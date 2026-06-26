@@ -4,6 +4,7 @@ Aplikasi **kasir (POS) Android** untuk warung **Tamzha Kopi** — *offline-first
 Mencatat penjualan tunai, mengelola menu & resep, memantau stok bahan, mencatat
 pengeluaran, dan menampilkan ringkasan keuangan yang bisa di-*export* ke Excel.
 
+> 📦 Unduh APK: **[Releases](https://github.com/RonyRisvaldoLumbanBatu/tamzha-kopi-kasir/releases/latest)**
 > 📄 Dokumen lengkap ada di **[docs/PRD-Tamzha-Kopi-Kasir.md](docs/PRD-Tamzha-Kopi-Kasir.md)**
 > 🎨 Desain referensi (Figma, 14 layar): https://www.figma.com/design/fV1GxX6lO0DRrneuVhrRK0
 
@@ -22,7 +23,7 @@ pengeluaran, dan menampilkan ringkasan keuangan yang bisa di-*export* ke Excel.
 | UI | XML + Material 3, single-Activity + Navigation Component + BottomNavigationView |
 | Chart | MPAndroidChart |
 | Cetak struk | ESC/POS Bluetooth (DantSu/ESCPOS-ThermalPrinter-Android) |
-| Export | CSV (default) / XLSX (Apache POI) |
+| Export | XLSX asli (OOXML, tanpa library) & CSV |
 
 ## 🎨 Brand
 
@@ -83,17 +84,18 @@ com.tamzhakopi.kasir
 │   ├── splash · onboarding · dashboard · penjualan · pembayaran
 │   ├── struk · riwayat · laporan
 │   └── kelola (menu · bahan · pengeluaran)
-├── viewmodel        (dibuat per fitur saat coding)
+├── viewmodel        (satu ViewModel per fitur)
 └── util             CurrencyUtil · DateUtil · ExcelExporter · PrinterEscPos
 ```
 
-Yang **sudah jadi** di scaffold ini:
+Yang sudah berjalan di aplikasi ini:
 - ✅ Project Gradle + dependency lengkap, tema & warna brand
 - ✅ Navigasi 4 tab (Dashboard / Penjualan / Riwayat / Kelola) + alur antar-layar
 - ✅ Semua entity Room (6) + DAO + `AppDatabase` + seed menu
 - ✅ Repository dengan logika `simpanTransaksi` & `catatPengeluaran` (DB-transaction)
-- ✅ Util format rupiah, tanggal, export CSV, susun struk ESC/POS
-- ✅ 14 layar sebagai *placeholder* yang sudah terhubung — **tinggal isi UI tiap milestone**
+- ✅ Util format rupiah, tanggal, export CSV/XLSX, susun struk ESC/POS
+- ✅ Penjualan → Pembayaran → Struk (preview + cetak thermal ESC/POS + bagikan)
+- ✅ Dashboard ringkasan + grafik, Riwayat berfilter periode, Laporan + export
 
 ---
 

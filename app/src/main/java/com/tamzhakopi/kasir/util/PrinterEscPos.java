@@ -6,13 +6,8 @@ import com.tamzhakopi.kasir.data.local.entity.Transaksi;
 import java.util.List;
 
 /**
- * Cetak struk ke printer thermal Bluetooth memakai perintah ESC/POS. Lihat PRD §10 & M9.
- *
- * Implementasi disarankan memakai library DantSu/ESCPOS-ThermalPrinter-Android
- * (sudah ada di dependency). Tangani izin BLUETOOTH_CONNECT untuk Android 12+.
- *
- * Format struk: nama toko, alamat, tanggal/jam, daftar item (nama, qty, subtotal),
- * total, tunai, kembalian, ucapan terima kasih.
+ * Penyusun teks struk format ESC/POS (dipakai untuk cetak thermal & preview).
+ * Lihat PRD §10.
  */
 public final class PrinterEscPos {
 
@@ -20,15 +15,11 @@ public final class PrinterEscPos {
 
     public static final String NAMA_TOKO = "TAMZHA KOPI";
     /** Alamat toko di struk. */
-    public static final String ALAMAT = "Jl. Snakma Perumahan Griya Mutiara 1 Blok aa16 bg";
+    public static final String ALAMAT = "Jl. Snakma Perumahan Griya Mutiara 1 Blok aa16";
 
     /**
-     * Susun teks struk siap cetak (format ESC/POS DantSu memakai tag seperti
-     * [C], [L], [R], &lt;b&gt;...&lt;/b&gt;). Implementasi penuh di M9.
-     *
-     * TODO (M9):
-     *  - Koneksi BluetoothConnection (printer terpilih).
-     *  - EscPosPrinter.printFormattedText(susunStruk(...)).
+     * Susun teks struk siap cetak. Memakai tag ESC/POS DantSu:
+     * {@code [C]} tengah, {@code [L]} kiri, {@code [R]} kanan, {@code <b>}..{@code </b>} tebal.
      */
     public static String susunStruk(Transaksi transaksi, List<ItemTransaksi> items) {
         StringBuilder sb = new StringBuilder();

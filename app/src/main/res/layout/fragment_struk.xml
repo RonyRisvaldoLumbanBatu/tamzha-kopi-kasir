@@ -75,7 +75,7 @@
                     android:gravity="center"
                     android:textColor="@color/tamzha_text_secondary"
                     android:textSize="12sp"
-                    tools:text="Jl. Snakma Perumahan Griya Mutiara 1 Blok aa16 bg" />
+                    tools:text="Jl. Snakma Perumahan Griya Mutiara 1 Blok aa16" />
 
                 <TextView
                     android:id="@+id/tv_struk_datetime"

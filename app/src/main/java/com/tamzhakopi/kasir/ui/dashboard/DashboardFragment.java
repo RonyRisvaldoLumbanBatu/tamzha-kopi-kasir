@@ -29,9 +29,7 @@ import com.tamzhakopi.kasir.util.DateUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Layar 5 — Dashboard. Desain disesuaikan dengan permintaan user (Gambar 1).
- */
+/** Layar 5 — Dashboard: ringkasan uang masuk/keluar, grafik, dan menu terlaris. */
 public class DashboardFragment extends Fragment {
 
     private TextView tvUangMasuk, tvUangKeluar, tvSelisihLaba;
@@ -84,7 +82,6 @@ public class DashboardFragment extends Fragment {
         }
 
         setupChart();
-        setupMenuTerlaris();
     }
 
     private void loadDashboardData(boolean isMingguIni) {
@@ -220,9 +217,5 @@ public class DashboardFragment extends Fragment {
                 containerTerlaris.addView(divider);
             }
         }
-    }
-
-    private void setupMenuTerlaris() {
-        // Digantikan oleh updateMenuTerlarisUI yang dipanggil dari observer.
     }
 }
